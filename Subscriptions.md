@@ -1,9 +1,6 @@
-The Blot're web service based API allows subscribing to realtime stream events. Many REST type API calls can also be made over the socket API.
-
-# Subscriptions
 Subscriptions allow your app to receive updates from Blot're when a stream is changed.
 
-## Messages
+# Messages
 
 #### `Subscribe`
 ```
@@ -57,7 +54,7 @@ Unsubscribes from child collection events on a stream.
 
 Follows the same rules as `Unsubscribe`
 
-### Events
+# Events
 
 #### `StatusUpdated`
 ```
