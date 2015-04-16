@@ -25,7 +25,7 @@ https://blot.re/v0/api/stream/552f25793004785713de6750
 }
 ```
 
-** Errors **
+**Errors**
 
 * 404 - The requested stream does not exist.
 
