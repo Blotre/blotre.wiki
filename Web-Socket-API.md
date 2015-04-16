@@ -17,7 +17,7 @@ Subscribe to events on one or more streams. This includes status updates, child 
 
 Subscriptions noop if the requested stream does not exist or if a subscription to the stream already exists. Subscriptions are not ref counted internally.
 
-Each socket is currently limited to *256* active subscriptions.
+Each socket is limited to **256** active subscriptions.
 
 #### `Unsubscribe`
 ```
