@@ -102,7 +102,39 @@ https://blot.re/v0/api/stream/552f25793004785713de6750/status
 * 404 - The stream does not exist.
 
 #### POST `api/stream/ID/status`
-Updates the status of a stream.
+```
+{
+  "color": COLOR_IN_HEX
+}
+```
+
+Update the status of an existing stream.
+
+Requesting user must have ownership of the stream.
+
+**Example**
+```
+https://blot.re/v0/api/stream/552f25793004785713de6750/status
+{
+  "color": "#0x0000ff"
+}
+```
+
+```
+{
+  "color": "#0000ff",
+  "created": 1429160419760,
+  "poster": "552f24f33004785713de674e"
+}
+```
+
+**Errors**
+
+* 401 - User does not own the stream.
+* 404 - Stream does not exist. 
+* 409 - Stream name and uri do not match. 
+* 400 - Invalid data.
+
 
 #### GET `api/stream/ID/children`
 Get Children.
