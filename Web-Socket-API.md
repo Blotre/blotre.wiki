@@ -13,7 +13,7 @@ Subscriptions allow your app to receive updates from Blot're when a stream is ch
 }
 ```
 
-Subscribes to events on a given stream. This includes status updates, child add, and child remove.
+Subscribes to events on a stream. This includes status updates, child add, and child remove.
 
 This is a noop if the requested stream does not exist or if a subscription to the stream already exists. Subscriptions are not ref counted internally.
 
@@ -25,8 +25,44 @@ This is a noop if the requested stream does not exist or if a subscription to th
 }
 ```
 
-Unsubscribes to a given stream. Because subscriptions are not ref counted, `Unsubscribe ` stops all updates even if `Subscribe` was called multiple times for the stream.
+Unsubscribes to a stream.
+
+This is a noop if no such subscription existed. Because subscriptions are not ref counted, `Unsubscribe` stops all updates even if `Subscribe` was called multiple times for the stream.
+
+#### `SubscribeCollection`
+```
+{
+    "type": "Subscribe",
+    "to": STREAM_URL 
+}
+```
+
+Subscribes to child collection events on a stream. This includes child add and child remove events, as well as all child status change events. The stream's own status change events are not part of this stream.
+
+Follows the same rules as `Subscribe`
+
+#### `UnsubscribeCollection`
+```
+{
+    "type": "Subscribe",
+    "to": STREAM_URL 
+}
+```
+
+Unsubscribes from child collection events on a stream.
+
+Follows the same rules as `Unsubscribe`
 
 
+## Error reporting
 
-## 
+### Correlation
+The order in which a client receives responses may not match the order in which requests were made. For error handling, clients may attach a correlation value to any message. If an error occurs for send/receive type message (not for subscriptions), this  correlation will be output in the response message.
+
+The correlation can be any integer value:
+
+```
+SEND { "type": "GetStatus", "of": "non/existent/stream", "correlation": 42 }
+
+RECEIVE { "type": "Error", "error": "No such stream.", "correlation": 42 }
+```
