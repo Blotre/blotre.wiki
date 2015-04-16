@@ -5,6 +5,7 @@ The Blot're REST API exposes a few basic operations.
 #### GET `api/stream/ID`
 Get data about a stream.
 
+**Example**
 ```
 https://blot.re/v0/api/stream/552f25793004785713de6750
 ```
