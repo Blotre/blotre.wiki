@@ -30,4 +30,5 @@ RECIEVE {
 ```
 
 **Errors**
+
 Errors if the target stream does not exist.
