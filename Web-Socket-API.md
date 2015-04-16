@@ -57,6 +57,48 @@ Unsubscribes from child collection events on a stream.
 
 Follows the same rules as `Unsubscribe`
 
+### Events
+
+#### `StatusUpdated`
+```
+{
+    "type": "StatusUpdate",
+    "from": STREAM_URI,
+    "status": STATUS,
+    ?"source": SOURCE_COLLECTION_URI
+}
+```
+
+The status of stream `from` has changed.
+
+```
+{
+  "type": "StatusUpdate",
+  "from": "user1/child1",
+  "status": {
+    "color": "#0000ff",
+    "created": 1429160419760,
+    "poster": "552f24f33004785713de674e"
+  },
+  "source": null
+}
+```
+
+#### `ChildAdded`
+```
+{
+    "type": "ChildAdded",
+    "from": STREAM_URI,
+    "child": ADDED_CHILD,
+    ?"source": SOURCE_COLLECTION_URI
+}
+```
+
+`child` was added as a child of `STREAM_URI`.
+
+
+
+
 
 ## Error reporting
 
