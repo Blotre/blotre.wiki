@@ -2,7 +2,7 @@ The Blot're REST API exposes a few basic operations.
 
 # Stream
 
-#### GET api/stream/ID
+#### GET `api/stream/ID`
 Get stream.
 
 #### PUT api/stream/
