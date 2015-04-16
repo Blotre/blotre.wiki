@@ -10,7 +10,7 @@ Subscriptions allow your app to receive updates from Blot're when a stream is ch
 }
 ```
 
-Subscribe to events on one or more streams. This includes status updates, child add, and child remove events.
+Subscribe to events on one or more streams. This includes `StatusUpdated`, `ChildAdded`, and `ChildRemoved` events for the streams.
 
 Subscriptions noop if the requested stream does not exist or if a subscription to the stream already exists. Subscriptions are not ref counted internally.
 
@@ -36,7 +36,7 @@ Because subscriptions are not ref counted, `Unsubscribe` stops all updates, even
 }
 ```
 
-Subscribes to child collection events on a stream. This includes child add and child remove events, as well as all child status change events. The stream's own status change events are not part of this stream.
+Subscribes to child collection events on a stream. This includes the `ChildAdded` and `ChildRemoved` events for the target stream, as well as all child `StatusChanged` events. The stream's own `StatusChange` events are not part of this stream.
 
 Follows the same rules as `Subscribe`.
 
