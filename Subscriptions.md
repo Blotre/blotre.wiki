@@ -1,4 +1,6 @@
-Subscriptions allow your app to receive updates from Blot're when a stream is changed.
+Blot're provides a web socket based subscriptions API that allows your app to receive realtime event notifications. Subscriptions allow `Blot're` to push data to your app and are the preferred method of monitoring changes.
+
+Subscriptions only provide change data. To sync the initial state of a stream take a look at the REST or web socket response API. The response API in particular is interesting as you can make the API calls over the same web socket you use to manage subscriptions.
 
 # Messages
 
@@ -145,17 +147,4 @@ The status of stream `from` has changed.
   },
   "source": null
 }
-```
-
-## Error reporting
-
-### Correlation
-The order in which a client receives responses may not match the order in which requests were made. For error handling, clients may attach a correlation value to any message. If an error occurs for send/receive type message (not for subscriptions), this  correlation will be output in the response message.
-
-The correlation can be any integer value:
-
-```
-SEND { "type": "GetStatus", "of": "non/existent/stream", "correlation": 42 }
-
-RECEIVE { "type": "Error", "error": "No such stream.", "correlation": 42 }
 ```
