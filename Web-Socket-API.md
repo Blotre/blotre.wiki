@@ -9,23 +9,25 @@ Subscriptions allow your app to receive updates from Blot're when a stream is ch
 ```
 {
     "type": "Subscribe",
-    "to": STREAM_URL 
+    "to": [STREAM_URLS...] 
 }
 ```
 
-Subscribes to events on a stream. This includes status updates, child add, and child remove.
+Subscribe to events on one or more streams. This includes status updates, child add, and child remove.
 
-This is a noop if the requested stream does not exist or if a subscription to the stream already exists. Subscriptions are not ref counted internally.
+Subscriptions noop if the requested stream does not exist or if a subscription to the stream already exists. Subscriptions are not ref counted internally.
+
+Each socket is currently limited to *256* active subscriptions.
 
 #### `Unsubscribe`
 ```
 {
     "type": "Unsubscribe",
-    "to": STREAM_URL 
+    "to": [STREAM_URLS...] 
 }
 ```
 
-Unsubscribes to a stream.
+Unsubscribe from one or more streams.
 
 This is a noop if no such subscription existed. Because subscriptions are not ref counted, `Unsubscribe` stops all updates even if `Subscribe` was called multiple times for the stream.
 
