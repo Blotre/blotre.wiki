@@ -14,10 +14,20 @@ For realtime event notifications, see the [web socket based subscription API](su
 
 Gets the current status of a stream.
 
+**Example Response**
 ```
 SEND { "type": "GetStatus", "of": "user1/stream" }
 
 RECIEVE {
-
+  "type": "StreamStatus",
+  "from": "user1/stream",
+  "status": {
+    "color": "#0000ff",
+    "created": 1429160419760,
+    "poster": "552f24f33004785713de674e"
+  }
 }
 ```
+
+**Errors**
+Errors if the target stream does not exist.
