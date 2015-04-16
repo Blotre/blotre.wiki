@@ -96,8 +96,26 @@ The status of stream `from` has changed.
 
 `child` was added as a child of `STREAM_URI`.
 
-
-
+```
+{
+  "type": "ChildAdded",
+  "from": "user1",
+  "child": {
+    "id": "552f5caa3004ce448e1e19a2",
+    "name": "interesting_stream",
+    "uri": "user2/interesting_stream",
+    "created": 1429167274609,
+    "updated": 1429167274609,
+    "status": {
+      "color": "#aaaaaa",
+      "created": 1429167274609,
+      "poster": "552f24f33004785713de674e"
+    },
+    "owner": "552f24f33004785713de674e"
+  },
+  "source": null
+}
+```
 
 
 ## Error reporting
