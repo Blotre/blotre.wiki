@@ -41,9 +41,9 @@ https://blot.re/v0/api/stream/552f25793004785713de6750
 
 Create a new stream.
 
-Root streams cannot be created using the public APIs. All new streams must be the child of an existing stream. The parent is derived from the `uri` of the new stream.
+Root streams cannot be created using the public APIs. All new streams must be the child of an existing stream. The parent is derived from the `uri` of the new stream. The requesting user must have ownership of the parent stream.
 
-The requesting user must have ownership of the parent stream.
+An optional initial status can also be provided.
 
 **Example**
 ```
