@@ -31,7 +31,55 @@ https://blot.re/v0/api/stream/552f25793004785713de6750
 * 404 - The stream does not exist.
 
 #### PUT `api/stream`
-Create Stream
+```
+{
+  "name": NEW_STREAM_NAME,
+  "uri": NEW_STREAM_URI,
+  ?"status": STATUS
+}
+```
+
+Create a new stream.
+
+Root streams cannot be created using the public APIs. All new streams must be the child of an existing stream. The parent is derived from the `uri` of the new stream.
+
+The requesting user must have ownership of the parent stream.
+
+**Example**
+```
+https://blot.re/v0/api/stream
+{
+  "name": "newStream",
+  "uri": "user1/newStream",
+  "status": {
+     "color": "0x0000ff"
+  }
+}
+```
+
+```
+{
+  "id": "552f68963004ce448e1e19a5",
+  "name": "newStream",
+  "uri": "user1/newStream",
+  "created": 1429170326262,
+  "updated": 1429170326262,
+  "status": {
+    "color": "#0x0000ff",
+    "created": 1429170326262,
+    "poster": "552f24f33004785713de674e"
+  },
+  "owner": "552f24f33004785713de674e"
+}
+```
+
+**Errors**
+
+* 401 - User does not own the parent stream.
+* 404 - Parent stream does not exist. 
+* 409 - A stream with the requested URI already exists.
+* 409 - Stream name and uri do not match. 
+* 409 - Stream name is not valid. 
 
 #### GET `api/stream/ID/status`
 Gets the status of a stream.
