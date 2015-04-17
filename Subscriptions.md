@@ -1,6 +1,6 @@
 Blot're provides a web socket based subscriptions API that allows your app to receive realtime event notifications. Subscriptions allow `Blot're` to push data to your app and are the preferred method of monitoring changes.
 
-Subscriptions only provide change data. To sync the initial state of a stream take a look at the REST or [web socket response API](Web-Socket-Response-API). The response API in particular is interesting, as you can make the API calls over the same web socket you use to manage subscriptions.
+Subscriptions only provide change data. To sync the initial state of a stream take a look at the [REST](REST) or [web socket response API](Web-Socket-Response-API). The response API in particular is interesting, as you can make the API calls over the same web socket you use to manage subscriptions.
 
 # Messages
 
