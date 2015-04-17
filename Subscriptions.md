@@ -12,7 +12,7 @@ Subscriptions only provide change data. To sync the initial state of a stream ta
 }
 ```
 
-Subscribe to events on one or more streams. This includes `StatusUpdated`, `ChildAdded`, and `ChildRemoved` events for the streams.
+Subscribe to events on one or more streams. This includes `StatusUpdated`, `ChildAdded`, `ChildRemoved`, and `StreamDeleted` events for the streams.
 
 Subscriptions noop if the requested stream does not exist or if a subscription to the stream already exists. Subscriptions are not ref counted internally.
 
@@ -133,6 +133,26 @@ The status of stream `from` has changed.
   "type": "ChildRemoved",
   "from": "user1",
   "child": "user2/interesting_stream",
+  "source": null
+}
+```
+
+
+#### `StreamDeleted`
+```
+{
+    "type": "StreamDeleted",
+    "from": STREAM_URI,
+    ?"source": SOURCE_COLLECTION_URI
+}
+```
+
+Stream `from` has been deleted.
+
+```
+{
+  "type": "StreamDeleted",
+  "from": "user2/interesting_stream",
   "source": null
 }
 ```
