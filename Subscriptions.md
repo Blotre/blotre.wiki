@@ -121,7 +121,7 @@ The status of stream `from` has changed.
 {
     "type": "ChildAdded",
     "from": STREAM_URI,
-    "child": ADDED_CHILD,
+    "child": REMOVED_CHILD_URI,
     ?"source": SOURCE_COLLECTION_URI
 }
 ```
@@ -132,19 +132,7 @@ The status of stream `from` has changed.
 {
   "type": "ChildRemoved",
   "from": "user1",
-  "child": {
-    "id": "552f5caa3004ce448e1e19a2",
-    "name": "interesting_stream",
-    "uri": "user2/interesting_stream",
-    "created": 1429167274609,
-    "updated": 1429167274609,
-    "status": {
-      "color": "#aaaaaa",
-      "created": 1429167274609,
-      "poster": "552f24f33004785713de674e"
-    },
-    "owner": "552f24f33004785713de674e"
-  },
+  "child": "user2/interesting_stream",
   "source": null
 }
 ```
