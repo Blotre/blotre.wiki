@@ -3,7 +3,7 @@ The Blot're REST API exposes a few basic operations.
 # Stream
 
 #### GET `api/stream/ID`
-Get data about a stream.
+Get a stream.
 
 **Example**
 ```
