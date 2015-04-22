@@ -24,4 +24,4 @@ Along with this information, the authorization page also lets user's know what c
 
 Enter this information and create the new client. You should now see the new client application listed at [https:blot.re/account/developer](https:blot.re/account/developer).
 
-### ClientId and Client Secret
+### Client Id and Client Secret
