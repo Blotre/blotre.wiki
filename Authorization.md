@@ -1,4 +1,4 @@
-Users must authorize your application to make changes to their data. Authorization covers all mutating operations on  both the [[Rest|rest]] and [[Websocket|web socket]] Apis.
+Users must authorize your application to make changes to their data. Authorization covers all mutating operations on  both the [[Rest|rest]] and [[Websocket|Web-Socket-Response-API]] Apis.
 
 Blot're uses OAuth2 for authorization. This page cover the process of registering a new client application and using the client to receive user Authorization. 
 
