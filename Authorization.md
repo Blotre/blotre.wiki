@@ -1,6 +1,6 @@
 Users must authorize your application to make changes to their data. Authorization covers all mutating operations on  both the [[Rest|rest]] and [[Websocket|Web-Socket-Response-API]] APIs.
 
-Blot're uses OAuth2 for authorization. This page cover the process of registering a new client application and using the client to receive user Authorization. 
+Blot're uses [OAuth2][oauth2] for authorization. This page cover the process of registering a new client application and using the client to receive user Authorization. 
 
 # Registering a Client
 Applications that can be authorized to on behalf of a user must first be registered with Blot're. Here, we'll register a simple client application for testing purposes.
@@ -34,3 +34,7 @@ Back on [https:blot.re/account/developer](https:blot.re/account/developer), clic
 Both the client Id and secret can be found here. Blot're generates these values when you register a new client. Like a password, you should guard your client secret. If it is compromised, anyone can impersonate your application. If you feel that your client secret has been compromised, click the regenerate button to get a new one. Any applications using the old information will no longer work.
 
 ### Redirects
+
+
+
+[oauth2]: http://oauth.net/2/
