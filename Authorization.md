@@ -64,7 +64,7 @@ Using our example client, we construct the following url:
 https://blot.re/v0/oauth2/authorize?response_type=code&client_id=55371941300465b2acdea931&redirect_uri=http://localhost:9000/auth
 ```
 
-Users must visit this page in a browser to authorize your application.
+Users must visit this page in their browser, they will be prompted to login and authorize your application.
 
 ***
 
@@ -81,5 +81,35 @@ http://localhost:9000/auth?error=access_denied&error_description=User+rejected+a
 ```
 
 ### Access Token
+The authorization code confirms that the user granted your client authorization to act on their behalf, but we still have to obtain credentials in order to make these requests.
+
+We now need to replay the authorization code against Blot're in order to receive an access token. This POST request must be made from your server against `https://blot.re/v0/oauth2/access_token`. The following parameters are required:
+
+* grant_type - Set to "authorization_code"
+* client_id - Must match what was used before.
+* redirect_ui - Must match what was used before.
+* code - The authorization code received.
+* client_secret
+
+Using our example client, this request looks like:
+
+```
+POST
+
+https://blot.re/v0/oauth2/access_token?grant_type=authorization_code&client_id=55371941300465b2acdea931&redirect_uri=http://localhost:9000/auth&client_secret=ZTVmNjI1MTYtY2Q2Ny00NzM1LWE5MjgtOGQzMjcwNTczZWQ0&code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
+```
+
+If this is successful, the server responds with JSON containing the new access token: 
+
+```
+{
+    "access_token": "YmI2NTgyYjMtMzIyYi00NzM2LWI3M2UtOTIzNDhmOWUzNjc0",
+    "token_type": "bearer",
+    "expires_in": 259200
+}
+```
+
+
+#
 
 [oauth2]: http://oauth.net/2/
