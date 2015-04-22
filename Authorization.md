@@ -25,3 +25,12 @@ Along with this information, the authorization page also lets user's know what c
 Enter this information and create the new client. You should now see the new client application listed at [https:blot.re/account/developer](https:blot.re/account/developer).
 
 ### Client Id and Client Secret
+Clients registered with Blot're are like accounts for applications. And, like user accounts, each client has a username (aka client Id) and a password (aka client secret). These are used to authenticated your application against Blot're.
+
+Back on [https:blot.re/account/developer](https:blot.re/account/developer), click on your newly created client. This brings up the client information page. 
+
+***
+
+Both the client Id and secret can be found here. Blot're generates these values when you register a new client. Like a password, you should guard your client secret. If it is compromised, anyone can impersonate your application. If you feel that your client secret has been compromised, click the regenerate button to get a new one. Any applications using the old information will no longer work.
+
+### Redirects
