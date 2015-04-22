@@ -34,7 +34,52 @@ Back on [https:blot.re/account/developer](https:blot.re/account/developer), clic
 Both the client Id and secret can be found here. Blot're generates these values when you register a new client. Guard your client secret. If it is compromised, anyone can impersonate your application. If you feel that your client secret has been compromised, click the regenerate button to get a new one. Any applications using the old information will no longer work.
 
 ### Redirects
-After a user has authorized or denied your client access to their account, the result needs to be send somewhere. And since we don't want to send just *anywhere*, each client must provide one or more valid authorization redirect urls.
+After a user has authorized or denied our client access to their account, the result needs to be send somewhere. But we don't want to send these credentials just *anywhere*, so each client must provide one or more valid authorization redirect urls.
 
+On your client page, click the add redirect button.
+
+***
+
+Enter a http (preferably https) url and click create.
+
+*** 
+
+Our new client now is fully registered and ready to be used for authorization. 
+
+
+# Authorization
+Blot're currently supports authorization code based OAuth 2. 
+
+### Authorization 
+The main authorization endpoint is: `https://blot.re/v0/oauth2/authorize`. The following parameters must also be provided:
+
+* response_type - Only `code` is supported at the moment.
+* client_id
+* redirect_uri - Where the send the response. This must exactly match one of the redirect uris registered to the client.
+
+
+Using our example client, we construct the following url:
+
+```
+https://blot.re/v0/oauth2/authorize?response_type=code&client_id=55371941300465b2acdea931&redirect_uri=http://localhost:9000/auth
+```
+
+Users must visit this page in a browser to authorize your application.
+
+***
+
+If the user accepts, Blot're redirects them to the redirect url along with an authorization code:
+
+```
+http://localhost:9000/auth?code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
+```
+
+If the user denies access, no authorization code is generated and the user is redirect with an error message instead
+
+```
+http://localhost:9000/auth?error=access_denied&error_description=User+rejected+access+for+your+application
+```
+
+### Access Token
 
 [oauth2]: http://oauth.net/2/
