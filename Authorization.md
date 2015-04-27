@@ -1,12 +1,12 @@
-Users must authorize your application to make changes to their data. Authorization covers all mutating operations on  both the [[Rest|rest]] and [[Websocket|Web-Socket-Response-API]] APIs.
+Applications that edit user data, such as updating statuses or creating child streams, must obtain authorization from the user before making any changes. Blot're uses [OAuth2][oauth2] for this authorization.
 
-Blot're uses [OAuth2][oauth2] for authorization. This page cover the process of registering a new client application and using the client to receive user Authorization. 
+This page cover the process of registering a new client application and using the client to receive user Authorization. Authorization is required for all mutating operations in both the [[Rest|rest]] and [[Websocket|Web-Socket-Response-API]] APIs.
 
 # Registering a Client
-Applications that can be authorized to on behalf of a user must first be registered with Blot're. Here, we'll register a simple client application for testing purposes.
+All applications that wish to perform actions on behalf of a user must first be registered with Blot're. Here, we'll register a simple client application for testing purposes.
 
 ### Creating a Client
-Log into the account you wish to use for development and go to [https:blot.re/account/developer](https:blot.re/account/developer)
+Log into the account you will use for development and go to [https:blot.re/account/developer](https:blot.re/account/developer)
 
 ***
 
@@ -19,8 +19,6 @@ All client applications must provide the following:
 * Name - A human readable name that identifies your application. This is shown to users on the authorization page.
 * Blurb - A short description of your application. 
 * Uri - A http or https link that provides more information about your application, this is also shown on the authorization page and allows users to learn more about your app.
-
-Along with this information, the authorization page also lets user's know what client applications can do if authorized.
 
 Enter this information and create the new client. You should now see the new client application listed at [https:blot.re/account/developer](https:blot.re/account/developer).
 
