@@ -29,7 +29,7 @@ Clients registered with Blot're are like accounts for applications. And, like us
 
 Back on [https:blot.re/account/developer](https:blot.re/account/developer), click on your newly created client. This brings up the client information page. 
 
-![New client](../blob/master/documentation/wiki/authorization/developer-new-client.png?raw=true)
+![New client](../blob/master/documentation/wiki/authorization/developer-new-client-page.png?raw=true)
 
 Both the client Id and secret can be found here. Blot're generates these values when you register a new client.
 
