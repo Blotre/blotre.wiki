@@ -92,6 +92,8 @@ https://blot.re/v0/api/stream
 * 409 - Stream name and uri do not match. 
 * 409 - Stream name is not valid. 
 
+----
+
 #### DELETE `api/stream`
 
 Delete a stream. [Requires authorization.][authorization]
@@ -106,6 +108,7 @@ Root streams cannot be deleted.
 * 404 - Stream does not exist. 
 * 409 - Cannot delete root streams.
 
+----
 
 #### GET `api/stream/ID/status`
 Gets the status of a stream.
@@ -127,6 +130,7 @@ https://blot.re/v0/api/stream/552f25793004785713de6750/status
 
 * 404 - The stream does not exist.
 
+----
 
 #### POST `api/stream/ID/status`
 ```
@@ -161,6 +165,7 @@ POST https://blot.re/v0/api/stream/552f25793004785713de6750/status
 * 404 - Stream does not exist. 
 * 400/422 - Invalid data.
 
+----
 
 #### GET `api/stream/ID/children`
 Returns an array of all child streams.
@@ -206,6 +211,7 @@ https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
 
 * 404 - Stream does not exist.
 
+----
 
 #### GET `api/stream/ID/children/CHILD_ID`
 Look up a child by id. Can be used to check the existence of a child.
@@ -237,6 +243,7 @@ http://localhost:9000/v0/api/stream/553d7e6f30043b38ce3f7050/children/553dc3c130
 * 404 - Stream does not exist.
 * 404 - Child does not exist.
 
+----
 
 #### PUT `api/stream/ID/children/CHILD_ID`
 Register a new child. [Requires authorization.][authorization]
@@ -274,6 +281,7 @@ http://localhost:9000/v0/api/stream/553d7e6f30043b38ce3f7050/children/552f257930
 * 422 - Parent cannot be its own child.
 * 422 - The parent has too many children.
 
+----
 
 #### DELETE `api/stream/ID/children/CHILD_ID`
 Delete child. [Requires authorization.][authorization]
