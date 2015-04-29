@@ -2,7 +2,8 @@ Applications that edit user data, such as updating statuses or creating child st
 
 This page covers:
 * [Registering a new client application](#registering-a-client.)
-* Using the client to receive user Authorization.
+* [Receiving authorization](#developer-client-index) from the user using OAuth 2
+* [Making authorized requests](#making-authorized-requests)
 
 Authorization is required for all mutating operations in both the [[Rest|rest]] and [[Websocket|Web-Socket-Response-API]] APIs.
 
