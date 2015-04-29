@@ -99,6 +99,21 @@ https://blot.re/v0/api/stream/552f25793004785713de6750/status
 
 * 404 - The stream does not exist.
 
+#### DELETE `api/stream`
+
+Delete a stream. [Requires authorization.][authorization]
+
+This automatically removes this stream from all relationships and deletes all its hierarchical children.
+
+Root streams cannot be deleted.
+
+**Errors**
+
+* 401 - User does not own the stream.
+* 404 - Stream does not exist. 
+* 409 - Cannot delete root streams.
+
+
 #### POST `api/stream/ID/status`
 ```
 {
