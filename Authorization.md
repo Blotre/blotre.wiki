@@ -1,4 +1,4 @@
-Applications that edit user data, such as updating statuses or creating child streams, must obtain authorization from the user before making any changes. Blot're uses [OAuth2][oauth2] for this authorization.
+Applications that mu user data, such as updating statuses or creating child streams, must obtain authorization from the user before making any changes. Blot're uses [OAuth2][oauth2] for this authorization.
 
 This page covers:
 * [Registering a new client application](#registering-a-client.)
