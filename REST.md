@@ -39,7 +39,7 @@ https://blot.re/v0/api/stream/552f25793004785713de6750
 }
 ```
 
-Create a new stream. [Requires user authorization.][authorization] An optional initial status can also be provided.
+Create a new stream. An optional initial status can also be provided. [Required authorization.][authorization]
 
 Root streams cannot be created using the public APIs. All new streams must be the child of an existing stream. The parent is derived from the `uri` of the new stream. The requesting user must have ownership of the parent stream.
 
@@ -106,13 +106,13 @@ https://blot.re/v0/api/stream/552f25793004785713de6750/status
 }
 ```
 
-Update the status of an existing stream.
+Update the status of an existing stream. [Requires authorization.][authorization]
 
 Requesting user must have ownership of the stream.
 
 **Example**
 ```
-https://blot.re/v0/api/stream/552f25793004785713de6750/status
+POST https://blot.re/v0/api/stream/552f25793004785713de6750/status
 {
   "color": "#0x0000ff"
 }
@@ -130,18 +130,59 @@ https://blot.re/v0/api/stream/552f25793004785713de6750/status
 
 * 401 - User does not own the stream.
 * 404 - Stream does not exist. 
-* 409 - Stream name and uri do not match. 
-* 400 - Invalid data.
+* 400/409 - Invalid data.
 
 
 #### GET `api/stream/ID/children`
-Get Children.
+Get the children of a stream.
+
+Returns an array of all child streams.
+
+**Example**
+```
+https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
+```
+
+```
+[{
+    "id": "553dc3c630043b38ce3f7056",
+    "name": "sub2",
+    "uri": "matb/sub2",
+    "created": 1430111174510,
+    "updated": 1430111174510,
+    "status": {
+        "color": "#aaaaaa",
+        "created": 1430111174510,
+        "poster": "553d7e6b30043b38ce3f704e"
+    },
+    "owner": "553d7e6b30043b38ce3f704e"
+}, {
+    "id": "553dc3c130043b38ce3f7054",
+    "name": "sub1",
+    "uri": "matb/sub1",
+    "created": 1430111169478,
+    "updated": 1430111169478,
+    "status": {
+        "color": "#aaaaaa",
+        "created": 1430111169478,
+        "poster": "553d7e6b30043b38ce3f704e"
+    },
+    "owner": "553d7e6b30043b38ce3f704e"
+}]
+```
+
+**Errors **
+
+* 404 - Stream does not exist.
+
 
 #### GET `api/stream/ID/children/CHILD_ID`
 Get child.
 
 #### PUT `api/stream/ID/children/CHILD_ID`
 Create child.
+
+[Requires authorization.][authorization]
 
 #### DELETE `/v0/api/stream/ID/children/CHILD_ID`
 Delete child.
