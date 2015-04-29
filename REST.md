@@ -79,6 +79,21 @@ https://blot.re/v0/api/stream
 * 409 - Stream name and uri do not match. 
 * 409 - Stream name is not valid. 
 
+#### DELETE `api/stream`
+
+Delete a stream. [Requires authorization.][authorization]
+
+This automatically removes this stream from all relationships and deletes all its hierarchical children.
+
+Root streams cannot be deleted.
+
+**Errors**
+
+* 401 - User does not own the stream.
+* 404 - Stream does not exist. 
+* 409 - Cannot delete root streams.
+
+
 #### GET `api/stream/ID/status`
 Gets the status of a stream.
 
@@ -98,20 +113,6 @@ https://blot.re/v0/api/stream/552f25793004785713de6750/status
 **Errors**
 
 * 404 - The stream does not exist.
-
-#### DELETE `api/stream`
-
-Delete a stream. [Requires authorization.][authorization]
-
-This automatically removes this stream from all relationships and deletes all its hierarchical children.
-
-Root streams cannot be deleted.
-
-**Errors**
-
-* 401 - User does not own the stream.
-* 404 - Stream does not exist. 
-* 409 - Cannot delete root streams.
 
 
 #### POST `api/stream/ID/status`
