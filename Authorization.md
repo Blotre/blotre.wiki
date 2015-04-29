@@ -36,21 +36,17 @@ Both the client Id and secret can be found here. Blot're generates these values 
 Guard your client secret. If it is compromised, anyone can impersonate your application. If you feel that your client secret has been compromised, click the regenerate button to get a new one. Any applications using the old information will no longer work.
 
 ### Redirects
-To receive user authorization, our client will first display a page hosted on Blot're to the user. After the user has either allowed or denied access to our client app, Blot're need to send the results a user has authorized or denied our client access to their account, the result needs to be send somewhere. But we don't want to send these credentials just *anywhere*, so each client must provide one or more valid authorization redirect urls.
+To receive user authorization, our client will first display a page hosted on Blot're to the user. After the user has either allowed or denied access to our client app, Blot're needs to send the results back to your server. But we don't want to send these credentials just *anywhere*, so each client must provide one or more valid authorization redirect urls.
 
-On your client page, click the add redirect button.
+On your client page you enter up to 10 valid http or https redirects for a client
 
-***
-
-Enter a http (preferably https) url and click create.
-
-*** 
+![New client with redirects](../blob/master/documentation/wiki/authorization/developer-new-client-with-redirects-page.png?raw=true)
 
 Our new client now is fully registered and ready to be used for authorization. 
 
 
 # Authorization
-Blot're currently supports authorization code based OAuth 2. 
+Blot're currently supports OAuth 2 authorization with authorization code based flow. 
 
 ### Authorization 
 The main authorization endpoint is: `https://blot.re/v0/oauth2/authorize`. The following parameters must also be provided:
