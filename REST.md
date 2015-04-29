@@ -273,7 +273,7 @@ http://localhost:9000/v0/api/stream/553d7e6f30043b38ce3f7050/children/552f257930
 * 422 - The parent has too many children.
 
 
-#### DELETE `/v0/api/stream/ID/children/CHILD_ID`
+#### DELETE `api/stream/ID/children/CHILD_ID`
 Delete child. [Requires authorization.][authorization]
 
 This only removes the parent child relationship, it does not delete the child stream. Returns 200 if successful.
