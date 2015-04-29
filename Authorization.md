@@ -8,7 +8,7 @@ All applications that wish to perform actions on behalf of a user must first be 
 ### Creating a Client
 Log into the account you will use for development and go to [https:blot.re/account/developer](https:blot.re/account/developer)
 
-***
+![Create new client](../blob/master/documentation/wiki/authorization/developer-create-new-client.png?raw=true)
 
 This page lists all the client applications that you own and allows you to manage them. In this case, we have no application, so let's create one. Click on `Create new client`.
 
