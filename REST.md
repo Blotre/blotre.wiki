@@ -148,8 +148,8 @@ https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
 ```
 [{
     "id": "553dc3c630043b38ce3f7056",
-    "name": "sub2",
-    "uri": "matb/sub2",
+    "name": “Commute",
+    "uri": "matt/commute“,
     "created": 1430111174510,
     "updated": 1430111174510,
     "status": {
@@ -160,8 +160,8 @@ https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
     "owner": "553d7e6b30043b38ce3f704e"
 }, {
     "id": "553dc3c130043b38ce3f7054",
-    "name": "sub1",
-    "uri": "matb/sub1",
+    "name": "ElToaster",
+    "uri": "matt/eltoaster",
     "created": 1430111169478,
     "updated": 1430111169478,
     "status": {
@@ -179,7 +179,36 @@ https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
 
 
 #### GET `api/stream/ID/children/CHILD_ID`
-Get child.
+Look up a child by id. Can be used to check the existence of a child.
+
+**Example**
+
+```
+http://localhost:9000/v0/api/stream/553d7e6f30043b38ce3f7050/children/553dc3c130043b38ce3f7054
+```
+
+```
+{
+    "id": "553dc3c130043b38ce3f7054",
+    "name": "ElToaster",
+    "uri": "matt/eltoaster",
+    "created": 1430111169478,
+    "updated": 1430111169478,
+    "status": {
+        "color": "#aaaaaa",
+        "created": 1430111169478,
+        "poster": "553d7e6b30043b38ce3f704e"
+    },
+    "owner": "553d7e6b30043b38ce3f704e"
+}
+```
+
+**Errors**
+
+* 404 - Stream does not exist.
+* 404 - Child does not exist.
+
+
 
 #### PUT `api/stream/ID/children/CHILD_ID`
 Create child.
