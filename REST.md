@@ -134,9 +134,11 @@ POST https://blot.re/v0/api/stream/552f25793004785713de6750/status
 
 
 #### GET `api/stream/ID/children`
-Get the children of a stream.
-
 Returns an array of all child streams.
+
+**Params**
+
+* `query` - Filters children by name. For example, `query=to` would match children like `to`, `toster`, and `lotto` 
 
 **Example**
 ```
@@ -171,7 +173,7 @@ https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
 }]
 ```
 
-**Errors **
+**Errors**
 
 * 404 - Stream does not exist.
 
