@@ -29,10 +29,12 @@ Back on [https:blot.re/account/developer](https:blot.re/account/developer), clic
 
 ***
 
-Both the client Id and secret can be found here. Blot're generates these values when you register a new client. Guard your client secret. If it is compromised, anyone can impersonate your application. If you feel that your client secret has been compromised, click the regenerate button to get a new one. Any applications using the old information will no longer work.
+Both the client Id and secret can be found here. Blot're generates these values when you register a new client.
+
+Guard your client secret. If it is compromised, anyone can impersonate your application. If you feel that your client secret has been compromised, click the regenerate button to get a new one. Any applications using the old information will no longer work.
 
 ### Redirects
-After a user has authorized or denied our client access to their account, the result needs to be send somewhere. But we don't want to send these credentials just *anywhere*, so each client must provide one or more valid authorization redirect urls.
+To receive user authorization, our client will first display a page hosted on Blot're to the user. After the user has either allowed or denied access to our client app, Blot're need to send the results a user has authorized or denied our client access to their account, the result needs to be send somewhere. But we don't want to send these credentials just *anywhere*, so each client must provide one or more valid authorization redirect urls.
 
 On your client page, click the add redirect button.
 
