@@ -242,12 +242,20 @@ http://localhost:9000/v0/api/stream/553d7e6f30043b38ce3f7050/children/552f257930
 * 401 - User does not have permission to edit parent stream.
 * 404 - Stream does not exist.
 * 404 - Requested child stream does not exist.
-* 422 - Stream cannot be its own parent.
+* 422 - Parent cannot be its own child.
 * 422 - The parent has too many children.
 
 
 #### DELETE `/v0/api/stream/ID/children/CHILD_ID`
-Delete child.
+Delete child. [Requires authorization.][authorization]
+
+This only removes the parent child relationship, it does not delete the child stream. Returns 200 if successful.
+
+**Errors**
+* 401 - User does not have permission to edit parent stream.
+* 404 - Parent does not exist.
+* 404 - Child does not exist.
+* 422 - Cannot remove hierarchical child. For example, the stream `sub1` at `user/sub1` cannot be removed as a child of `user`.
 
 # User
 
