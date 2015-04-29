@@ -1,4 +1,4 @@
-The Blot're REST API exposes a few basic operations.
+The Blot're REST API can be found at `https://blot.re/v0/api/`. Basic operations for streams and users are supported.
 
 # Stream
 
