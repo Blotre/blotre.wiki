@@ -130,7 +130,7 @@ POST https://blot.re/v0/api/stream/552f25793004785713de6750/status
 
 * 401 - User does not own the stream.
 * 404 - Stream does not exist. 
-* 400/409 - Invalid data.
+* 400/422 - Invalid data.
 
 
 #### GET `api/stream/ID/children`
@@ -209,11 +209,42 @@ http://localhost:9000/v0/api/stream/553d7e6f30043b38ce3f7050/children/553dc3c130
 * 404 - Child does not exist.
 
 
-
 #### PUT `api/stream/ID/children/CHILD_ID`
-Create child.
+Register a new child. [Requires authorization.][authorization]
 
-[Requires authorization.][authorization]
+Returns 200 if the child already existed and 201 if a new child was created.
+
+This does not create a child stream, only registers an existing child with a parent stream. Streams are automatically registered as children with their hierarchical parent when created. 
+
+**Example**
+```
+http://localhost:9000/v0/api/stream/553d7e6f30043b38ce3f7050/children/552f25793004785713de6750
+```
+
+```
+{
+  "id": "552f25793004785713de6750",
+  "name": "child1",
+  "uri": "user/child1",
+  "created": 1429153145591,
+  "updated": 1429160419760,
+  "status": {
+    "color": "#0000ff",
+    "created": 1429160419760,
+    "poster": "552f24f33004785713de674e"
+  },
+  "owner": "552f24f33004785713de674e"
+}
+```
+
+**Errors**
+
+* 401 - User does not have permission to edit parent stream.
+* 404 - Stream does not exist.
+* 404 - Requested child stream does not exist.
+* 422 - Stream cannot be its own parent.
+* 422 - The parent has too many children.
+
 
 #### DELETE `/v0/api/stream/ID/children/CHILD_ID`
 Delete child.
