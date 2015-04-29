@@ -8,7 +8,7 @@ All applications that wish to perform actions on behalf of a user must first be 
 ### Creating a Client
 Log into the account you will use for development and go to [https:blot.re/account/developer](https:blot.re/account/developer)
 
-![Create new client](../blob/master/documentation/wiki/authorization/developer-create-new-client.png?raw=true)
+![Client index page](../blob/master/documentation/wiki/authorization/developer-client-index.png?raw=true)
 
 This page lists all the client applications that you own and allows you to manage them. In this case, we have no application, so let's create one. Click on `Create new client`.
 
@@ -22,12 +22,14 @@ All client applications must provide the following:
 
 Enter this information and create the new client. You should now see the new client application listed at [https:blot.re/account/developer](https:blot.re/account/developer).
 
+![Created new client](../blob/master/documentation/wiki/authorization/developer-created-new-client.png?raw=true)
+
 ### Client Id and Client Secret
 Clients registered with Blot're are like accounts for applications. And, like user accounts, each client has a username (aka client Id) and a password (aka client secret). These are used to authenticated your application against Blot're.
 
 Back on [https:blot.re/account/developer](https:blot.re/account/developer), click on your newly created client. This brings up the client information page. 
 
-***
+![New client](../blob/master/documentation/wiki/authorization/developer-new-client.png?raw=true)
 
 Both the client Id and secret can be found here. Blot're generates these values when you register a new client.
 
