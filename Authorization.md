@@ -1,6 +1,6 @@
 Applications that edit user data, such as updating statuses or creating child streams, must obtain authorization from the user before making any changes. Blot're uses [OAuth2][oauth2] for this authorization.
 
-This page cover the process of registering a new client application and using the client to receive user Authorization. Authorization is required for all mutating operations in both the [[Rest|rest]] and [[Websocket|Web-Socket-Response-API]] APIs.
+This page cover the process of [registering a new client application](#registering-a-client) and using the client to receive user Authorization. Authorization is required for all mutating operations in both the [[Rest|rest]] and [[Websocket|Web-Socket-Response-API]] APIs.
 
 # Registering a Client
 All applications that wish to perform actions on behalf of a user must first be registered with Blot're. Here, we'll register a simple client application for testing purposes.
