@@ -41,6 +41,8 @@ https://blot.re/v0/api/stream/552f25793004785713de6750
 
 * 404 - The stream does not exist.
 
+----
+
 #### PUT `api/stream`
 ```
 {
