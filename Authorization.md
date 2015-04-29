@@ -5,7 +5,7 @@ Users love apps and they want apps that can pull information into their stream. 
 With authorization, your application cam politely request edit privileges from a user. If this user grants the request, your application can then act on their behalf, making edits and performing other authenticated operations.
 
 This page covers:
-* [Registering a new client application](#registering-a-client.)
+* [Registering a new client application.](#registering-a-client)
 * [Receiving authorization from the user using OAuth 2.](#authorization)
 * [Making authorized requests.](#making-authorized-requests)
 
