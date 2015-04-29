@@ -64,23 +64,23 @@ The main authorization endpoint is: `https://blot.re/v0/oauth2/authorize`. The f
 Using our example client, we construct the following url:
 
 ```
-https://blot.re/v0/oauth2/authorize?response_type=code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:9000/auth
+https://blot.re/v0/oauth2/authorize?response_type=code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:9000
 ```
 
 Users must visit this page in their browser, they will be prompted to login and authorize your application.
 
-***
+![Authorization page](../blob/master/documentation/wiki/authorization/authorize.png?raw=true)
 
 If the user accepts, Blot're redirects them to the redirect url along with an authorization code:
 
 ```
-http://localhost:9000/auth?code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
+http://localhost:9000?code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
 ```
 
 If the user denies access, no authorization code is generated and the user is redirect with an error message instead
 
 ```
-http://localhost:9000/auth?error=access_denied&error_description=User+rejected+access+for+your+application
+http://localhost:9000?error=access_denied&error_description=User+rejected+access+for+your+application
 ```
 
 ### Access Token
@@ -99,7 +99,7 @@ Using our example client, this request looks like:
 ```
 POST
 
-https://blot.re/v0/oauth2/access_token?grant_type=authorization_code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:9000/auth&client_secret=NWI4ZTZjZDAtZTJjMi00NzJmLTg4OTQtN2UwMWQ3ZDU5MGYw&code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
+https://blot.re/v0/oauth2/access_token?grant_type=authorization_code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:9000&client_secret=NWI4ZTZjZDAtZTJjMi00NzJmLTg4OTQtN2UwMWQ3ZDU5MGYw&code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
 ```
 
 If this is successful, the server responds with JSON containing the new access token: 
