@@ -1,8 +1,6 @@
 Applications can read Blot're using the REST or web socket APIs. But what about apps that update status or create new child streams for users? This page covers making authorized API calls on behalf of a user.
 
-Users love apps and they want apps that can pull information into their stream. But at the same time, they don't want to let just *any* old application edit their data. That's where application authorization comes in.
-
-With authorization, your application cam politely request edit privileges from a user. If this user grants the request, your application can then act on their behalf, making edits and performing other authenticated operations.
+Authorization allows your application to politely request a user's permission to edit their streams. If the user grants your request, your application can obtain credentials that allow it to act on the user's behalf.
 
 This page covers:
 * [Registering a new client application.](#registering-a-client)
