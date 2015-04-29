@@ -5,8 +5,8 @@ The Blot're REST API can be found at `https://blot.re/v0/api/`.
 * [Create stream](#put-apistreamid)
 * [Delete stream](#delete-apistreamid)
 
-* [Get status]#get-apistreamidstatus
-* [Set status]#put-apistreamidstatus
+* [Get status](#get-apistreamidstatus)
+* [Set status](#put-apistreamidstatus)
 
 # Stream
 
