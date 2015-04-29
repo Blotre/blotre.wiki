@@ -12,7 +12,7 @@ Log into the account you will use for development and go to [https:blot.re/accou
 
 This page lists all the client applications that you own and allows you to manage them. In this case, we have no application, so let's create one. Click on `Create new client`.
 
-***
+![Create new client](../blob/master/documentation/wiki/authorization/developer-create-new-client.png?raw=true)
 
 All client applications must provide the following:
 
