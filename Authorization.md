@@ -59,7 +59,7 @@ The main authorization endpoint is: `https://blot.re/v0/oauth2/authorize`. The f
 Using our example client, we construct the following url:
 
 ```
-https://blot.re/v0/oauth2/authorize?response_type=code&client_id=55371941300465b2acdea931&redirect_uri=http://localhost:9000/auth
+https://blot.re/v0/oauth2/authorize?response_type=code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:9000/auth
 ```
 
 Users must visit this page in their browser, they will be prompted to login and authorize your application.
@@ -94,7 +94,7 @@ Using our example client, this request looks like:
 ```
 POST
 
-https://blot.re/v0/oauth2/access_token?grant_type=authorization_code&client_id=55371941300465b2acdea931&redirect_uri=http://localhost:9000/auth&client_secret=ZTVmNjI1MTYtY2Q2Ny00NzM1LWE5MjgtOGQzMjcwNTczZWQ0&code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
+https://blot.re/v0/oauth2/access_token?grant_type=authorization_code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:9000/auth&client_secret=NWI4ZTZjZDAtZTJjMi00NzJmLTg4OTQtN2UwMWQ3ZDU5MGYw&code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
 ```
 
 If this is successful, the server responds with JSON containing the new access token: 
