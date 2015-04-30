@@ -1,4 +1,4 @@
-The web socket send/receive API is roughly the equivalent of the [REST API](rest), but over a web socket. Each client message will produce a single response message. Some operations require [user authorization.](authorization)
+The web socket send/receive API is roughly the equivalent of the [REST API](rest), but over a web socket. Each client message will produce a single response message. Some operations require [user authorization.][authorization]
 
 For realtime event notifications, see the [web socket based subscription API](subscriptions). The subscription API and the send/receive API can operate over the same socket.
 
@@ -38,7 +38,7 @@ The correlation id can be any integer value. Blot're provides zero logic for cor
 
 Gets the current status of a stream.
 
-**Example Response**
+**Example**
 ```
 SEND { "type": "GetStatus", "of": "user1/stream" }
 
@@ -54,5 +54,44 @@ RECIEVE {
 ```
 
 **Errors**
+* The target stream does not exist.
 
-Errors if the target stream does not exist.
+
+#### `SetStatus`
+```
+{
+  "type": "SetStatus",
+  "of": STREAM_URL,
+  "status": {
+    "color": #COLOR_IN_HEX
+  } 
+}
+```
+
+Set the status of a stream. Requires [user authorization][authorization]
+
+**Example**
+```
+SEND {
+  "type": "SetStatus",
+  "of": "user1/stream",
+  "status": {
+    "color": "#ff0000"
+  }
+}
+```
+
+```
+RECIEVE {
+  "type": "Success"
+}
+```
+
+**Errors**
+* The target stream does not exist.
+* The user does not have permission to edit the stream.
+* Invalid data was provided.
+* The status color was invalid
+
+
+[authorization]: authorization
