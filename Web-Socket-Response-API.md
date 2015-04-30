@@ -56,6 +56,7 @@ RECIEVE {
 **Errors**
 * The target stream does not exist.
 
+----
 
 #### `SetStatus`
 ```
