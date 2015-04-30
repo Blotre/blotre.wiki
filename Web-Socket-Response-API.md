@@ -17,7 +17,7 @@ SEND { "type": "GetStatus", "of": "non/existent/stream", "correlation": 42 }
 RECEIVE { "type": "Error", "error": "No such stream.", "correlation": 42 }
 ```
 
-The correlation id can be any integer value. Blot're provides zero logic for correlation, your client is responsible for generating and understanding the meaning of this the correlation id.
+The correlation id can be any integer value. Blot're provides zero logic for correlation, your client is fully responsible for generating and understanding the meaning of this the correlation id. Correlation also is not required.
 
 
 # Stream Operations
