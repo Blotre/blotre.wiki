@@ -2,6 +2,22 @@ The web socket send/receive API is roughly the equivalent of the [REST API](rest
 
 For realtime event notifications, see the [web socket based subscription API](subscriptions). The subscription API and the send/receive API can operate over the same socket.
 
+# Basics
+
+### Correlation
+The order in which a client receives responses may not match the order in which requests were made. We recommend that applications should be agnostic about message ordering. But for error handling, it helps to know which request produced the received error. 
+
+Blot're allows you to attach a unique id to requests so that the requests can be correlated with responses. If the correlation id is provided, the response message sent back to your application, error or success, will have the same correlation value.
+
+```
+SEND { "type": "GetStatus", "of": "non/existent/stream", "correlation": 42 }
+
+RECEIVE { "type": "Error", "error": "No such stream.", "correlation": 42 }
+```
+
+The correlation id can be any integer value. Blot're provides zero logic for correlation, your client is responsible for generating and understanding the meaning of this the correlation id.
+
+
 # Stream Operations
 
 #### `GetStatus`
