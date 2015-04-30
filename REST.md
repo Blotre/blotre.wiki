@@ -1,4 +1,7 @@
-The Blot're REST API can be found at `https://blot.re/v0/api/`.
+Blot're REST API provides a familiar HTTP based, request/response set of operations. The REST API is best suited for querying the current state of Blot're and performing transactional update operations.
+
+It is strongly recommended that applications that need realtime updates use the [subscription API](subscription), possibly in combination with the REST API. For convience or if the overhead of the REST API is a concern, you can also perform many of the same query and updates over a web socket with the [web socket response API].
+
 
 **Stream Operators**
 * [Get stream](#get-apistreamid)
