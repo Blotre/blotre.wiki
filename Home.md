@@ -5,7 +5,7 @@ Blot're is all about you, the developer. We provide a rich set of APIs so you ca
 * Basic Concepts
 
 #### Core APIs
-* REST API
+* [REST API](rest)
 * Web Socket Subscription API
 * Authorization
 
