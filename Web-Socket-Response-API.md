@@ -1,8 +1,10 @@
-The web socket send/receive API is roughly the equivalent of the [REST API](rest), but over a web socket. Each client message will produce a single response message. 
+The web socket send/receive API is roughly the equivalent of the [REST API](rest), but over a web socket. Each client message will produce a single response message. Some operations require [user authorization.](authorization)
 
 For realtime event notifications, see the [web socket based subscription API](subscriptions). The subscription API and the send/receive API can operate over the same socket.
 
 # Basics
+
+
 
 ### Correlation
 The order in which a client receives responses may not match the order in which requests were made. We recommend that applications should be agnostic about message ordering. But for error handling, it helps to know which request produced the received error. 
