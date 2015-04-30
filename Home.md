@@ -6,8 +6,8 @@ Blot're is all about you, the developer. We provide a rich set of APIs so you ca
 
 #### Core APIs
 * [REST API](rest)
-* Web Socket Subscription API
-* Authorization
+* [Subscription API](Subscriptions)
+* [Client registration and authorization](Authorization)
 
 #### Other
 * Web Socket Response API
