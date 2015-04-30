@@ -4,10 +4,16 @@ For realtime event notifications, see the [web socket based subscription API](su
 
 # Basics
 
+### Responses
+Each request sent over the socket will produce one response message (unless there is an internal server error). The order in which requests are sent may not match the order in which their responses are received. 
 
+A response may:
+* Returned requested data.
+* Acknowledge that an operation completed successfully.
+* Report that an error occured.
 
 ### Correlation
-The order in which a client receives responses may not match the order in which requests were made. We recommend that applications should be agnostic about message ordering. But for error handling, it helps to know which request produced the received error. 
+We generally recommend that you design your application to be agnostic about message ordering. But sometimes it helps to know which request produced the received response. This is especially true for error messages. 
 
 Blot're allows you to attach a unique id to requests so that the requests can be correlated with responses. If the correlation id is provided, the response message sent back to your application, error or success, will have the same correlation value.
 
