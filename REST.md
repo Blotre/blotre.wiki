@@ -97,7 +97,7 @@ https://blot.re/v0/api/stream
 
 ----
 
-#### DELETE `api/stream`
+#### DELETE `api/stream/ID`
 
 Delete a stream. [Requires authorization.][authorization]
 
