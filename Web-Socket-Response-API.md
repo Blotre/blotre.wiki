@@ -12,10 +12,7 @@ For realtime event notifications, see the [web socket based subscription API](su
 ### Responses
 Each request sent over the socket will produce one response message (unless there is an internal server error). The order in which requests are sent may not match the order in which their responses are received. 
 
-A response may:
-* Returned requested data.
-* Acknowledge that an operation completed successfully.
-* Report that an error occured.
+A response may return requested data or report that an error occurred.
 
 ### Correlation
 We generally recommend that you design your application to be agnostic about message ordering. But sometimes it helps to know which request produced the received response. This is especially true for error messages. 
