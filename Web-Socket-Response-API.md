@@ -84,7 +84,13 @@ SEND {
 
 ```
 RECIEVE {
-  "type": "Success"
+  "type": "StreamStatus",
+  "from": "user1/stream",
+  "status": {
+    "color": "#ff0000",
+    "created": 1429160419760,
+    "poster": "552f24f33004785713de674e"
+  }
 }
 ```
 
