@@ -43,8 +43,8 @@ Gets the current status of a stream.
 SEND { "type": "GetStatus", "of": "user1/stream" }
 
 RECIEVE {
-  "type": "StreamStatus",
-  "from": "user1/stream",
+  "type": "Status",
+  "uri": "user1/stream",
   "status": {
     "color": "#0000ff",
     "created": 1429160419760,
@@ -84,8 +84,8 @@ SEND {
 
 ```
 RECIEVE {
-  "type": "StreamStatus",
-  "from": "user1/stream",
+  "type": "Status",
+  "uri": "user1/stream",
   "status": {
     "color": "#ff0000",
     "created": 1429160419760,
