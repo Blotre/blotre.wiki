@@ -83,7 +83,10 @@ Gets the current status of a stream.
 
 **Example**
 ```
-SEND { "type": "GetStatus", "of": "user1/stream" }
+SEND {
+  "type": "GetStatus",
+  "of": "user1/stream"
+}
 
 RECIEVE {
   "type": "StreamStatus",
