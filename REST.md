@@ -4,8 +4,8 @@ It is strongly recommended that realtime applications use the [websocket based s
 
 
 **Stream Operators**
+* [Create stream](#put-apistream)
 * [Get stream](#get-apistreamid)
-* [Create stream](#put-apistreamid)
 * [Delete stream](#delete-apistreamid)
 * [Get status](#get-apistreamidstatus)
 * [Set status](#post-apistreamidstatus)
@@ -15,36 +15,6 @@ It is strongly recommended that realtime applications use the [websocket based s
 * [Delete stream child](#delete-apistreamidchildrenchild_id)
 
 # Stream
-
-#### GET `api/stream/ID`
-Get a stream.
-
-**Example**
-```
-https://blot.re/v0/api/stream/552f25793004785713de6750
-```
-
-```
-{
-  "id": "552f25793004785713de6750",
-  "name": "child1",
-  "uri": "user/child1",
-  "created": 1429153145591,
-  "updated": 1429160419760,
-  "status": {
-    "color": "#0000ff",
-    "created": 1429160419760,
-    "poster": "552f24f33004785713de674e"
-  },
-  "owner": "552f24f33004785713de674e"
-}
-```
-
-**Errors**
-
-* 404 - The stream does not exist.
-
-----
 
 #### PUT `api/stream`
 ```
@@ -94,6 +64,36 @@ https://blot.re/v0/api/stream
 * 409 - A stream with the requested URI already exists.
 * 409 - Stream name and uri do not match. 
 * 409 - Stream name is not valid. 
+
+----
+
+#### GET `api/stream/ID`
+Get a stream.
+
+**Example**
+```
+https://blot.re/v0/api/stream/552f25793004785713de6750
+```
+
+```
+{
+  "id": "552f25793004785713de6750",
+  "name": "child1",
+  "uri": "user/child1",
+  "created": 1429153145591,
+  "updated": 1429160419760,
+  "status": {
+    "color": "#0000ff",
+    "created": 1429160419760,
+    "poster": "552f24f33004785713de674e"
+  },
+  "owner": "552f24f33004785713de674e"
+}
+```
+
+**Errors**
+
+* 404 - The stream does not exist.
 
 ----
 
