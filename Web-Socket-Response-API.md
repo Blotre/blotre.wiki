@@ -40,7 +40,14 @@ Lookup a stream by uri.
 
 **Example**
 ```
-{
+SEND {
+  "type": "GetStream",
+  "uri": "user1/stream1"
+}
+```
+
+```
+RECEIVE {
   "type": "Stream",
   "correlation": 0,
   "id": "553d7e6f30043b38ce3f7050",
@@ -59,6 +66,8 @@ Lookup a stream by uri.
 
 **Errors**
 * Stream does not exist.
+
+----
 
 #### `GetStatus`
 ```
