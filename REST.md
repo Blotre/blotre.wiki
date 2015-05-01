@@ -27,7 +27,7 @@ It is strongly recommended that realtime applications use the [websocket based s
 
 Create a new stream. An optional initial status can also be provided. [Requires authorization.][authorization]
 
-Root streams cannot be created using the public APIs. All new streams must be the child of an existing stream. The parent is derived from the `uri` of the new stream. The requesting user must have ownership of the parent stream.
+Root streams cannot be created, every stream must be the hierarchal child of an existing stream. The parent stream is derived from the `uri` of the new stream. The requesting user must have ownership of the parent stream.
 
 **Example**
 ```
