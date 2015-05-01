@@ -3,6 +3,7 @@ The web socket send/receive API is roughly the equivalent of the [REST API](rest
 For realtime event notifications, see the [web socket based subscription API](subscriptions). The subscription and the response APIs can operate over the same socket.
 
 **Stream Operations**
+* [Create stream](createstream)
 * [Get stream](getstream)
 * [Get status](getstatus)
 * [Set status](setstatus)
@@ -29,6 +30,52 @@ The correlation id can be any integer value. Blot're provides zero logic for cor
 
 
 # Stream Operations
+
+#### `CreateStream`
+```
+{
+  "type": "CreateStream",
+  "name": NEW_STREAM_NAME,
+  "uri": NEW_STREAM_URI,
+  ?"status": STATUS
+}
+```
+
+Creates a new stream with optional status. Same restrictions as with the [REST API](rest) apply.
+
+**Example**
+```
+SEND {
+  "type": "CreateStream",
+  "name": "newStream",
+  "uri": "user1/newStream",
+  "status": {
+    "color": "#ff1100"
+  }
+}
+```
+
+```
+RECEIVE {
+  "type": "Stream",
+  "correlation": 0,
+  "id": "5543189230048561ad7aeb1a",
+  "name": "newStream",
+  "uri": "user1/newStream",
+  "created": 1430460562460,
+  "updated": 1430460562512,
+  "status": {
+    "color": "#ff1100",
+    "created": 1430460562512,
+    "poster": "553d7e6b30043b38ce3f704e"
+  },
+  "owner": "553d7e6b30043b38ce3f704e"
+}
+```
+
+**Errors**
+
+----
 
 #### `GetStream`
 ```
