@@ -28,6 +28,38 @@ The correlation id can be any integer value. Blot're provides zero logic for cor
 
 # Stream Operations
 
+#### `GetStream`
+```
+{
+    "type": "GetStream",
+    "uri": STREAM_URL
+}
+```
+
+Lookup a stream by uri.
+
+**Example**
+```
+{
+  "type": "Stream",
+  "correlation": 0,
+  "id": "553d7e6f30043b38ce3f7050",
+  "name": "stream1",
+  "uri": "user1/stream1",
+  "created": 1430093423080,
+  "updated": 1430456148918,
+  "status": {
+    "color": "#333333",
+    "created": 1430456148918,
+    "poster": "553d7e6b30043b38ce3f704e"
+  },
+  "owner": "553d7e6b30043b38ce3f704e"
+}
+```
+
+**Errors**
+* Stream does not exist.
+
 #### `GetStatus`
 ```
 {
