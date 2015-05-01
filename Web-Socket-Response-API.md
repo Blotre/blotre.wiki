@@ -3,7 +3,9 @@ The web socket send/receive API is roughly the equivalent of the [REST API](rest
 For realtime event notifications, see the [web socket based subscription API](subscriptions). The subscription API and the send/receive API can operate over the same socket.
 
 **Stream Operations**
-* Get Stream
+* [Get stream.](getstream)
+* [Get status.](getstatus)
+* [Set status.](setstatus)
 
 # Basics
 
