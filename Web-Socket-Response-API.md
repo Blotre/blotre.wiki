@@ -1,6 +1,6 @@
 The web socket send/receive API is roughly the equivalent of the [REST API](rest), but over a web socket. Each client message will produce a single response message. Some operations require [user authorization.][authorization]
 
-For realtime event notifications, see the [web socket based subscription API](subscriptions). The subscription API and the response API can operate over the same socket.
+For realtime event notifications, see the [web socket based subscription API](subscriptions). The subscription and the response APIs can operate over the same socket.
 
 **Stream Operations**
 * [Get stream](getstream)
