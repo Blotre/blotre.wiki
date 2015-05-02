@@ -119,7 +119,7 @@ RECEIVE {
 
 ----
 
-#### `GetStream`
+#### `DeleteStream`
 ```
 {
     "type": "DeleteStream",
