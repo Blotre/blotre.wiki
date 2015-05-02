@@ -9,10 +9,10 @@ It is strongly recommended that realtime applications use the [websocket based s
 * [Delete stream](#delete-apistreamid)
 * [Get status](#get-apistreamidstatus)
 * [Set status](#post-apistreamidstatus)
-* [Get stream children](#get-apistreamidchildren)
-* [Get stream child](#get-apistreamidchildrenchild_id)
-* [Create stream child](#put-apistreamidchildrenchild_id)
-* [Delete stream child](#delete-apistreamidchildrenchild_id)
+* [Get children](#get-apistreamidchildren)
+* [Get child](#get-apistreamidchildrenchild_id)
+* [Create child](#put-apistreamidchildrenchild_id)
+* [Delete child](#delete-apistreamidchildrenchild_id)
 
 # Stream
 
