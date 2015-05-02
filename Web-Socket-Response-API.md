@@ -5,6 +5,7 @@ For realtime event notifications, see the [web socket based subscription API](su
 **Stream Operations**
 * [Create stream](createstream)
 * [Get stream](getstream)
+* [Delete stream](deletestream)
 * [Get status](getstatus)
 * [Set status](setstatus)
 
@@ -115,6 +116,49 @@ RECEIVE {
 
 **Errors**
 * Stream does not exist.
+
+----
+
+#### `GetStream`
+```
+{
+    "type": "DeleteStream",
+    "uri": STREAM_URL
+}
+```
+
+Delete a stream by uri.
+
+**Example**
+```
+SEND {
+  "type": "DeleteStream",
+  "uri": "user1/stream1"
+}
+```
+
+```
+RECEIVE {
+  "type": "Stream",
+  "correlation": 0,
+  "id": "553d7e6f30043b38ce3f7050",
+  "name": "stream1",
+  "uri": "user1/stream1",
+  "created": 1430093423080,
+  "updated": 1430456148918,
+  "status": {
+    "color": "#333333",
+    "created": 1430456148918,
+    "poster": "553d7e6b30043b38ce3f704e"
+  },
+  "owner": "553d7e6b30043b38ce3f704e"
+}
+```
+
+**Errors**
+* Stream does not exist.
+* User does not own stream.
+* Stream is a root stream.
 
 ----
 
