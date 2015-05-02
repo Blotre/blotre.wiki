@@ -8,6 +8,7 @@ For realtime event notifications, see the [web socket based subscription API](su
 * [Delete stream](#deletestream)
 * [Get status](#getstatus)
 * [Set status](#setstatus)
+* [Get children](#getchildren)
 
 # Basics
 
@@ -237,5 +238,66 @@ RECIEVE {
 * Invalid data was provided.
 * The status color was invalid
 
+----
+
+#### `GetChildern`
+```
+{
+  "type": "GetChildren",
+  "of": PARENT_STREAM_URI,
+  ?"query": NAME_SEARCH_STRING,
+  ?"limit": INT,
+  ?"offset": INT
+}
+```
+
+Gets a list of children of the stream. An optional query may be provided to filter the child stream by name. Otherwise returns children order by updated time.
+
+**Example**
+```
+SEND {
+  "type": "GetChildren",
+  "of": "user/sub1"
+}
+```
+
+```
+RECEIVE {
+  "type": "StreamChildren",
+  "url": "user/sub1",
+  "children": [
+    {
+      "id": "5543189230048561ad7aeb1a",
+      "name": "child",
+      "uri": "user/sub1/child1",
+      "created": 1430460562460,
+      "updated": 1430460886628,
+      "status": {
+        "color": "#12174d",
+        "created": 1430460886628,
+        "poster": "553d7e6b30043b38ce3f704e"
+      },
+      "owner": "553d7e6b30043b38ce3f704e"
+    },
+    {
+      "id": "554317323004e7c8493d5267",
+      "name": "child2",
+      "uri": ""user/sub1/child2",
+      "created": 1430460210804,
+      "updated": 1430460210804,
+      "status": {
+        "color": "#aaaaaa",
+        "created": 1430460210804,
+        "poster": "553d7e6b30043b38ce3f704e"
+      },
+      "owner": "553d7e6b30043b38ce3f704e"
+    }
+  ],
+  "correlation": 0
+}
+```
+
+**Errors**
+Stream does not exist.
 
 [authorization]: authorization
