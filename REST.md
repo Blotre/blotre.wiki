@@ -175,7 +175,9 @@ Returns an array of all child streams.
 
 **Params**
 
-* `query` - Filters children by name. For example, `query=to` would match children like `to`, `toster`, and `lotto` 
+* `query` - Optional. Filters children by name. For example, `query=to` would match children like `to`, `toster`, and `lotto` 
+* `limit` - Optional int. Maximum number of children to return.
+* `offset` - Optional int. Offset to start selecting children at.
 
 **Example**
 ```
