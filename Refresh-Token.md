@@ -11,7 +11,6 @@ POST https://blot.re/v0/oauth2/access_token
 * `client_id`
 * `client_secret` - 
 * `refresh_token` The token being Exchanged
-```
 
 **Example**
 ```
