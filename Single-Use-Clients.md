@@ -50,7 +50,7 @@ PUT https://blot.re/v0/oauth2/disposable
 
 Blot're has no way of authorizing the validity of client apps so it is up to the user. You may want to include unique client identifying information in the blurb, such as serial number.
 
-Information about the client is returned and should be stored by the client. The client is currently unbound meaning the any user can now authorize themselves against it.
+Information about the client is returned and should be stored by the client. 
 
 **Example**
 ```
@@ -72,4 +72,43 @@ PUT https://blot.re/v0/oauth2/disposable
 }
 ```
 
+### User Authorization
+As it stands, our new client application is unbound, meaning the any user can now authorize themselves against it. Our application should now display the access code `9IpfuRwV` to the user and direct them to `https://blot.re/v0/oauth2/redeem`
 
+*** 
+
+On this page the user will be prompted to sign in and enter the 8 letter, case sensitive authorization code. If a user enters `9IpfuRwV`, they will be taken to the authorization page for our new application.
+
+***
+
+If the user accepts, they are redirected to a success confirmation page. No response is sent to any server.
+
+***
+
+### Obtaining an Access Token.
+The client application can now exchange client credentials for an access token for the authorized user. This uses the standard access endpoint: `https://blot.re/v0/oauth2/access_token`
+
+**Required Parameters**
+* `grant_type` - Must be set to `https://oauth2grant.blot.re/onetime_code`
+* `client_id` - Id of the single use client.
+* `client_secret` - Secret of the single use client
+* `code` - The access code returned for the single use client
+
+
+**Example**
+```
+POST https://blot.re/v0/oauth2/access_token?grant_type=https://oauth2grant.blot.re/onetime_code&client_id=5550f0cb30047a1988017033&client_secret=MTc2OGE1OTgtMjZiNy00YWU2LWJkMDctMjhlNTEyNDMzNGM3&code=9IpfuRwV
+```
+
+```
+{
+    "access_token": "MmU2NjY5MjMtMjU5NS00OGI1LTk5ZjUtMzQ5ZWNhYmI0N2Y1",
+    "token_type": "bearer",
+    "expires_in": 259200,
+    "user": {
+        "id": "5550f2a63004a531be8820c5"
+    }
+}
+```
+
+You may only exchange credentials once. There is no guarantee that the user of your application was the one who redeemed the code. If your application loses credentials or credentials expire, you must create a new disposable client and reauthorize against the user.
