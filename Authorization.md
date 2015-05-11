@@ -4,7 +4,9 @@ Authorization allows your application to politely request a user's permission to
 
 This covers:
 * [Registering a new client application.](registering-a-client)
-* [Using the authorization code base OAuth2 flow.](Authorization-Code)
+* [OAuth2 authorization code flow.](Authorization-Code)
+* [Disposable / Single use clients.](Authorization-Code)
+* [Refresh Tokens.](Authorization-Code)
 * [Making authorized requests.](Making-Authorize-Requests)
 
 Authorization is required for all mutating operations in both the [[REST|rest]] and [[Websocket|Web-Socket-Response-API]] APIs.
