@@ -112,4 +112,6 @@ POST https://blot.re/v0/oauth2/access_token?grant_type=https://oauth2grant.blot.
 }
 ```
 
-You may only exchange credentials once. There is no guarantee that the user of your application was the one who redeemed the code. If your application loses credentials or credentials expire, you must create a new disposable client and reauthorize against the user.
+You may only exchange credentials once. After, that the code is expired. You can however use a refresh token base flow.
+
+There is no guarantee that the user of your application was the one who redeemed the code. If your application loses credentials or credentials expire, you must create a new disposable client and reauthorize against the user.
