@@ -1,7 +1,9 @@
-Blot're currently supports OAuth 2 authorization with authorization code based flow. 
+Blot're supports the OAuth 2 authorization code flow. This is the preferred method of authorization.
 
 ### Authorization 
-The main authorization endpoint is: `https://blot.re/v0/oauth2/authorize`. The following parameters must also be provided:
+To obtain user authorization, they must visit: `https://blot.re/v0/oauth2/authorize`.
+
+Using our [newly created client](create-new-client), the following parameters must be provided:
 
 * response_type - Must be set to `code`.
 * client_id
