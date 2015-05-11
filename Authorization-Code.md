@@ -3,7 +3,7 @@ Blot're currently supports OAuth 2 authorization with authorization code based f
 ### Authorization 
 The main authorization endpoint is: `https://blot.re/v0/oauth2/authorize`. The following parameters must also be provided:
 
-* response_type - Only `code` is supported at the moment.
+* response_type - Must be set to `code`.
 * client_id
 * redirect_uri - Where the send the response. This must exactly match one of the redirect uris registered to the client.
 
