@@ -9,21 +9,21 @@ Using our [newly created client](create-new-client), the following parameters mu
 * client_id
 * redirect_uri - Where the send the response. This must exactly match one of the redirect uris registered to the client.
 
-
-Using our example client, we construct the following url:
+**Example**
+From our example client, we construct the following url:
 
 ```
-https://blot.re/v0/oauth2/authorize?response_type=code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:9000
+GET https://blot.re/v0/oauth2/authorize?response_type=code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:50000
 ```
 
-Users must visit this page in their browser, they will be prompted to login and authorize your application.
+When a user visits this link, they will be prompted to login and authorize your application.
 
 ![Authorization page](../blob/master/documentation/wiki/authorization/authorize.png?raw=true)
 
-If the user accepts, Blot're redirects them to the redirect url along with an authorization code:
+If the user accepts, Blot're redirects them to the provided redirect url and also sends along an authorization code:
 
 ```
-http://localhost:9000?code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
+http://localhost:50000?code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
 ```
 
 If the user denies access, no authorization code is generated and the user is redirect with an error message instead
