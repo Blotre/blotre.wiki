@@ -54,9 +54,12 @@ If this is successful, the server responds with JSON containing the new access t
 
 ```
 {
-    "access_token": "YmI2NTgyYjMtMzIyYi00NzM2LWI3M2UtOTIzNDhmOWUzNjc0",
-    "token_type": "bearer",
-    "expires_in": 259200
+  "access_token": "YmI2NTgyYjMtMzIyYi00NzM2LWI3M2UtOTIzNDhmOWUzNjc0",
+  "token_type": "bearer",
+  "expires_in": 259200,
+  "user": {
+    "id": "5550f2a63004a531be8820c5"
+  }
 }
 ```
 
