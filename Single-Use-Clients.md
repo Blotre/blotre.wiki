@@ -5,7 +5,7 @@ Consider the following scenario:
 
 * You purchase a new IoT ready toaster and want to get it all hooked up to Blot're.
 * But unfortunately, you purchased the low end model without builtin web browser. 
-* How does the toaster manufacturer allow you to authorize your new toaster against your Blot're account?
+* So how does your new toaster authorize itself against your Blot're account?
 
 Preferably the manufacturer would set up their own server to handle Blot're authorization, and then hands the credentials back to the toaster. But this centralization is not great. What if the manufacture stops supporting your toaster and what about the toaster hobbyists that build their own toasters? They probably don't want the overhead of setting up a public server.
 
