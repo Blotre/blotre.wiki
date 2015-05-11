@@ -11,4 +11,5 @@ For prototyping, you can also send the token in a `access_token` query parameter
 
 ```
 POST https://blot.re/v0/stream?access_token=YmI2NTgyYjMtMzIyYi00NzM2LWI3M2UtOTIzNDhmOWUzNjc0
+...
 ```
