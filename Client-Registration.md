@@ -1,7 +1,7 @@
 All applications that wish to perform actions on behalf of a user must first be registered with Blot're. Here, we'll register a simple client application for testing purposes.
 
 ### Managing Clients
-Log into the account you will use for development and go to [https//:blot.re/account/developer](https//:blot.re/account/developer)
+Log into the account you will use for development and go to [https://blot.re/account/developer](https://blot.re/account/developer)
 
 ![Client index page](../blob/master/documentation/wiki/authorization/developer-client-index.png?raw=true)
 
