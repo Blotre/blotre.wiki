@@ -1,4 +1,4 @@
-Refresh tokens allow your client to obtain user credentials after the access token has expired without prompting the user again. Refresh tokens may be used in both authentication code and [single use client](single-use-client) flows.
+Refresh tokens allow your client to obtain user credentials after the access token has expired without prompting the user again. Refresh tokens may be used in both [authentication code](Authorization-Code) and [single use client](single-use-client) flows.
 
 ### Exchanging a Refresh Token for an Access Token
 
