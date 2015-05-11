@@ -10,6 +10,7 @@ Using our [newly created client](create-new-client), the following parameters mu
 * redirect_uri - Where the send the response. This must exactly match one of the redirect uris registered to the client.
 
 **Example**
+
 From our example client, we construct the following url:
 
 ```
