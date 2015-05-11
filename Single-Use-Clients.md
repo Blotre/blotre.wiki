@@ -75,15 +75,16 @@ PUT https://blot.re/v0/oauth2/disposable
 ### User Authorization
 As it stands, our new client application is unbound, meaning the any user can now authorize themselves against it. Our application should now display the access code `9IpfuRwV` to the user and direct them to `https://blot.re/v0/oauth2/redeem`
 
-*** 
+![Authorization page](../blob/master/documentation/wiki/authorization/redeem.png?raw=true)
+ 
 
 On this page the user will be prompted to sign in and enter the 8 letter, case sensitive authorization code. If a user enters `9IpfuRwV`, they will be taken to the authorization page for our new application.
 
-***
+![Authorization page](../blob/master/documentation/wiki/authorization/authorize-onetime-client.png?raw=true)
 
 If the user accepts, they are redirected to a success confirmation page. No response is sent anywhere. The user's role is now complete.
 
-***
+![Authorization page](../blob/master/documentation/wiki/authorization/redeem-success.png?raw=true)
 
 ### Obtaining an Access Token.
 The client application can now exchange client credentials for an access token for the authorized user. This uses the standard access endpoint: `https://blot.re/v0/oauth2/access_token`
