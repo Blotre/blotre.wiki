@@ -81,7 +81,7 @@ On this page the user will be prompted to sign in and enter the 8 letter, case s
 
 ***
 
-If the user accepts, they are redirected to a success confirmation page. No response is sent to any server.
+If the user accepts, they are redirected to a success confirmation page. No response is sent anywhere. The user's role is now complete.
 
 ***
 
