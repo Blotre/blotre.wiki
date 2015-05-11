@@ -59,7 +59,8 @@ If this is successful, the server responds with JSON containing the new access t
 }
 ```
 
-Client side oath2 helper libraries can simplify this process.
+This exchange may only be made once. After you exchange the authorization code for an access token, the code is invalidated.
 
+Now we can use our access token to make [authorized requests](Making-Authorize-Requests)
 
 [oauth2]: http://oauth.net/2/
