@@ -47,9 +47,7 @@ This `POST` request must be made from your server against `https://blot.re/v0/oa
 Using our example client, this request looks like:
 
 ```
-POST
-
-https://blot.re/v0/oauth2/access_token?grant_type=authorization_code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:9000&client_secret=NWI4ZTZjZDAtZTJjMi00NzJmLTg4OTQtN2UwMWQ3ZDU5MGYw&code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
+POST https://blot.re/v0/oauth2/access_token?grant_type=authorization_code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:9000&client_secret=NWI4ZTZjZDAtZTJjMi00NzJmLTg4OTQtN2UwMWQ3ZDU5MGYw&code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
 ```
 
 If this is successful, the server responds with JSON containing the new access token: 
