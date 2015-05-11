@@ -16,7 +16,7 @@ All registered client applications must provide the following:
 
 * Name - A human readable name that identifies your application. This is shown to users on the authorization page.
 * Blurb - A short description of your application. 
-* Uri - A http or https link that provides more information about your application, this is also shown on the authorization page and allows users to learn more about your app.
+* Uri - A http or https link that provides more information about your application.
 
 Enter information about your client and click create. You should now see the new client application listed at [https:blot.re/account/developer](https:blot.re/account/developer).
 
