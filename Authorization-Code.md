@@ -3,15 +3,14 @@ Blot're supports the OAuth 2 authorization code flow. This is the preferred meth
 ### Authorization 
 To obtain user authorization, they must visit: `https://blot.re/v0/oauth2/authorize`.
 
-Using our [newly created client](create-new-client), the following parameters must be provided:
-
+**Required Parameters**
 * response_type - Must be set to `code`.
 * client_id
 * redirect_uri - Where the send the response. This must exactly match one of the redirect uris registered to the client.
 
 **Example**
 
-From our example client, we construct the following url:
+From [our example client](create-new-client), we construct the following url:
 
 ```
 GET https://blot.re/v0/oauth2/authorize?response_type=code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:9000
@@ -34,10 +33,11 @@ http://localhost:9000?error=access_denied&error_description=User+rejected+access
 ```
 
 ### Access Token
-The authorization code confirms that the user granted your client authorization to act on their behalf, but we still have to obtain credentials in order to make these requests.
+The authorization code confirms that the user granted your client authorization to act on their behalf, but we still have to obtain credentials in order to make these requests. We now replay the authorization code against Blot're in order to receive an access token.
 
-We now need to replay the authorization code against Blot're in order to receive an access token. This POST request must be made from your server against `https://blot.re/v0/oauth2/access_token`. The following parameters are required:
+This `POST` request must be made from your server against `https://blot.re/v0/oauth2/access_token`.
 
+**Required Parameters**
 * grant_type - Set to "authorization_code"
 * client_id - Must match what was used before.
 * redirect_ui - Must match what was used before.
