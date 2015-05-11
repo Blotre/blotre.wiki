@@ -26,4 +26,50 @@ It attempts to solve the following:
 
 ## Single Use Client Flow
 
+The overview of the flow:
+
+1. Client registers a new single use client application with Blot're and receives back client credentials and an access code. This code expires in 10 minutes.
+2. Client saves creds and displays access code to the user.
+3. User visits `/v0/oauth2/redeem` on any device and enters access code.
+4. User is shown normal authorization page with client info.
+5. If user accepts, they are shown success page. The access code is consumed and the single use client is bound to that user.
+6. Now the client can exchange their creds plus access code for a token at the normal token endpoint `/v0/oauth2/access_token`
+
 ### Creating a Single Use Client
+The first step is to register a new single use client application. Your application should provide some basic client info to help the user understand who is requesting authorization and why.
+
+From the client:
+
+```
+PUT https://blot.re/v0/oauth2/disposable
+{
+    "name": YOUR_CLIENT_NAME,
+    "blurb": YOUR_CLIENT_BLURB
+}
+```
+
+Blot're has no way of authorizing the validity of client apps so it is up to the user. You may want to include unique client identifying information in the blurb, such as serial number.
+
+Information about the client is returned and should be stored by the client. The client is currently unbound meaning the any user can now authorize themselves against it.
+
+**Example**
+```
+PUT https://blot.re/v0/oauth2/disposable
+{
+    "name": "Toastmaster 5000",
+    "blurb": "Realtime toast updates. SN: 32014668"
+}
+```
+
+```
+{
+    "name": "Toastmaster 5000",
+    "blurb": "Realtime toast updates. SN: 32014668",
+    "id": "5550f0cb30047a1988017033",
+    "secret": "MTc2OGE1OTgtMjZiNy00YWU2LWJkMDctMjhlNTEyNDMzNGM3",
+    "code": "9IpfuRwV",
+    "expires_in": 1200
+}
+```
+
+
