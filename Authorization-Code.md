@@ -13,7 +13,7 @@ Using our [newly created client](create-new-client), the following parameters mu
 From our example client, we construct the following url:
 
 ```
-GET https://blot.re/v0/oauth2/authorize?response_type=code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:50000
+GET https://blot.re/v0/oauth2/authorize?response_type=code&client_id=553defdbe4b0b25be7761613&redirect_uri=http://localhost:9000
 ```
 
 When a user visits this link, they will be prompted to login and authorize your application.
@@ -23,7 +23,7 @@ When a user visits this link, they will be prompted to login and authorize your 
 If the user accepts, Blot're redirects them to the provided redirect url and also sends along an authorization code:
 
 ```
-http://localhost:50000?code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
+http://localhost:9000?code=OGU0YzE3ZWItZWU2Zi00N2I0LWI0NzQtNWIyZTQxNTM0ZmMx
 ```
 
 If the user denies access, no authorization code is generated and the user is redirect with an error message instead
