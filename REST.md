@@ -29,6 +29,8 @@ Create a new stream. An optional initial status can also be provided. [Requires 
 
 Root streams cannot be created, every stream must be the hierarchal child of an existing stream. The parent stream is derived from the `uri` of the new stream. The requesting user must have ownership of the parent stream.
 
+If the stream already exists, attempts to update the status if one is provided. Returns 200 if the stream exists and the update was successful and 201 if a new stream was created.
+
 **Example**
 ```
 https://blot.re/v0/api/stream
@@ -61,9 +63,8 @@ https://blot.re/v0/api/stream
 
 * 401 - User does not own the parent stream.
 * 404 - Parent stream does not exist. 
-* 409 - A stream with the requested URI already exists.
-* 409 - Stream name and uri do not match. 
-* 409 - Stream name is not valid. 
+* 422 - Stream name and uri do not match. 
+* 422 - Stream name is not valid. 
 
 ----
 
@@ -109,7 +110,7 @@ Root streams cannot be deleted.
 
 * 401 - User does not own the stream.
 * 404 - Stream does not exist. 
-* 409 - Cannot delete root streams.
+* 422 - Cannot delete root streams.
 
 ----
 
