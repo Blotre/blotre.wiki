@@ -11,3 +11,7 @@ Blot're is all about you, the developer. We provide a rich set of APIs so you ca
 
 #### Other
 * [Web Socket Response API](Web-Socket-Response-API)
+
+
+#### Clients
+* [Blot're.js](https://www.npmjs.com/package/blotre) - Thin node Blot're REST API client.
