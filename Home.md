@@ -3,12 +3,10 @@ Blot're is all about you, the developer. We provide a rich set of APIs so you ca
 ## Reference
 * [Basics](basics)
 
-#### Core APIs
+#### API
 * [REST API](rest)
 * [Subscription API](Subscriptions)
 * [Client registration and authorization](Authorization)
-
-#### Other
 * [Web Socket Response API](Web-Socket-Response-API)
 
 
