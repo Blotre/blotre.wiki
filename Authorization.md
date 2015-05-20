@@ -9,5 +9,6 @@ This covers:
 * [Refresh Tokens.](refresh-token)
 * [Making authorized requests.](Making-Authorize-Requests)
 * [Revoking tokens](Revoking-tokens)
+* [Token Info](Token-info)
 
 Authorization is required for all mutating operations in both the [[REST|rest]] and [[Websocket|Web-Socket-Response-API]] APIs.
