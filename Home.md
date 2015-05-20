@@ -14,4 +14,4 @@ Blot're is all about you, the developer. We provide a rich set of APIs so you ca
 
 
 #### Clients
-* [Blot're.js](https://www.npmjs.com/package/blotre) - Thin node Blot're REST API client.
+* [Blot're.js](https://www.npmjs.com/package/blotre) - Thin Javascript Node Blot're REST API client.
