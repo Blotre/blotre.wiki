@@ -7,7 +7,7 @@ Consider the following scenario:
 * But unfortunately, you purchased the low end model without builtin web browser. 
 * So how does your new toaster authorize itself against your Blot're account?
 
-Preferably the manufacturer would set up their own server to handle Blot're authorization, and then hand the credentials back to the toaster. But this centralization is not great. What if the manufacture stops supporting your toaster and what about the toaster hobbyists that build their own toasters? They probably don't want the overhead of setting up a public server.
+Preferably the manufacturer would set up their own server to handle Blot're authorization, and then hand the credentials back to the toaster. But centralization is not great. What if the manufacture ends support or has a security breach? And what about the toaster hobbyists? They probably don't want the overhead of setting up a public server.
 
 Of course you can get around all this hassle by embedding your client id and client secret into the toaster itself. But that's no good. 
 
