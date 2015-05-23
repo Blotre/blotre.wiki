@@ -9,6 +9,14 @@ Blot're is all about you, the developer. We provide a rich set of APIs so you ca
 * [Client registration and authorization](Authorization)
 * [Web Socket Response API](Web-Socket-Response-API)
 
+#### Authorization
+* [Registering a new client application.](registering-a-client)
+* [OAuth2 authorization code flow.](Authorization-Code)
+* [Disposable / Single use clients.](single-use-clients)
+* [Refresh Tokens.](refresh-token)
+* [Making authorized requests.](Making-Authorize-Requests)
+* [Revoking tokens.](Revoking-tokens)
+* [Token Info.](Token-info)
 
 ## Clients
 * [Blot're.js](https://www.npmjs.com/package/blotre) - Thin Javascript Node Blot're REST API client.
