@@ -1,7 +1,7 @@
 Blot're supports the OAuth 2 authorization code flow. This is the preferred method of authorization.
 
 ### Authorization 
-To obtain user authorization, they must visit: `https://blot.re/v0/oauth2/authorize`.
+The user must first: `https://blot.re/v0/oauth2/authorize`.
 
 **Required Parameters**
 * response_type - Must be set to `code`.
