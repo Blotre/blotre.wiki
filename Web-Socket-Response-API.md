@@ -34,7 +34,7 @@ The correlation id can be any integer value. Blot're provides zero logic for cor
 You can disable the success acknowledgment for a message by setting the `acknowledge` field to `'error'`. Two options are supported:
 
 * Default - Ack successes and send error messages.
-* `'error'` - Only send error responses, do not send success Acks. This is preferred if you sending multiple updates per second that do not depend on.
+* `'error'` - Only send error responses, do not send success Acks. This is preferred if you sending multiple updates per second that do not depend on response data.
 
 
 # Stream Operations
