@@ -31,7 +31,7 @@ RECEIVE { "type": "Error", "error": "No such stream.", "correlation": 42 }
 The correlation id can be any integer value. Blot're provides zero logic for correlation, your client is fully responsible for generating and understanding the meaning of this the correlation id. Correlation also is not required. 
  
 ### Disabling Success Ack
-You can disable the success acknowledge for a message by setting the `acknowledge` field to `'error'`. Two options are supported:
+You can disable the success acknowledgment for a message by setting the `acknowledge` field to `'error'`. Two options are supported:
 
 * Default - Ack successes and send error messages.
 * `'error'` - Only send error responses, do not send success Acks. This is preferred if you sending multiple updates per second that do not depend on.
