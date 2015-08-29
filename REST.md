@@ -91,7 +91,7 @@ https://blot.re/v0/api/stream/552f25793004785713de6750
     "created": 1429170326262,
     "poster": "552f24f33004785713de674e"
   },
-  "tags": ["toaster", "imacomputer"],
+  "tags": ["toaster", "energoncubebreakfast"],
   "owner": "552f24f33004785713de674e"
 }
 ```
@@ -201,7 +201,7 @@ https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
         "created": 1430111174510,
         "poster": "553d7e6b30043b38ce3f704e"
     },
-    "tags": ["goldenbrown", "thesocial"],
+    "tags": ["goldenbrown", "challahorgy"],
     "owner": "553d7e6b30043b38ce3f704e"
 }, {
     "id": "553dc3c130043b38ce3f7054",
