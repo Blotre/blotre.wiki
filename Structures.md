@@ -18,7 +18,7 @@ Streams are the top level structures on Blot're. Each stream has a status (color
 }
 ```
 
-* `id` - Short, unique identifier for the stream. Ids are usually used in the [Rest API][rest]. Immutable. 
+* `id` - Short, unique identifier for the stream. Ids are usually used in the [Rest API](rest). Immutable. 
 * `name` - The name of the stream. May only contain letters, spaces, numbers, and dollar signs. Case sensitive for display purposes but case insensitive for storage (Streams `"ABC"` and `"abc"` cannot both exist on the same parent.).  Immutable. 
 * `uri` - Full path to the stream. The last component of the uri is the name. Note that unlike `name`, `uri` is always lower case. The first component is usually the user who originally created the stream. Immutable. 
 * `created` - When the stream was created.  Immutable. 
