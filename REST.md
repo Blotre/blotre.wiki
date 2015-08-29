@@ -81,14 +81,14 @@ https://blot.re/v0/api/stream/552f25793004785713de6750
 
 ```
 {
-  "id": "552f25793004785713de6750",
+  "id": "552f68963004ce448e1e19a5",
   "name": "ToasterPrime",
   "uri": "toastmastergeneral/toasterprime",
-  "created": 1429153145591,
-  "updated": 1429160419760,
+  "created": 1429170326262,
+  "updated": 1429170326262,
   "status": {
     "color": "#0000ff",
-    "created": 1429160419760,
+    "created": 1429170326262,
     "poster": "552f24f33004785713de674e"
   },
   "tags": ["toaster", "imacomputer"],
