@@ -192,8 +192,8 @@ https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
 ```
 [{
     "id": "553dc3c630043b38ce3f7056",
-    "name": "Toast House",
-    "uri": "toastmastergeneral/toast+house“,
+    "name": "Toasthalla",
+    "uri": "toastmastergeneral/toasthalla“,
     "created": 1430111174510,
     "updated": 1430111174510,
     "status": {
@@ -201,7 +201,7 @@ https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
         "created": 1430111174510,
         "poster": "553d7e6b30043b38ce3f704e"
     },
-    "tags": ["goldenbrown", "challahorgy"],
+    "tags": ["sotoast", "xanadu", "goldenbrown", "challahorgy"],
     "owner": "553d7e6b30043b38ce3f704e"
 }, {
     "id": "553dc3c130043b38ce3f7054",
