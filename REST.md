@@ -21,7 +21,8 @@ It is strongly recommended that realtime applications use the [websocket based s
 {
   "name": NEW_STREAM_NAME,
   "uri": NEW_STREAM_URI,
-  ?"status": STATUS
+  ?"status": STATUS,
+  ?"tags": [TAGS...]
 }
 ```
 
@@ -35,19 +36,20 @@ If the stream already exists, attempts to update the status if one is provided. 
 ```
 https://blot.re/v0/api/stream
 {
-  "name": "newStream",
-  "uri": "user1/newStream",
+  "name": "toasterprime",
+  "uri": "toastmastergeneral/toasterprime",
   "status": {
      "color": "0x0000ff"
-  }
+  },
+  "tags": ["toaster", "imacomputer"]
 }
 ```
 
 ```
 {
   "id": "552f68963004ce448e1e19a5",
-  "name": "newStream",
-  "uri": "user1/newStream",
+  "name": "ToasterPrime",
+  "uri": "toastmastergeneral/toasterprime",
   "created": 1429170326262,
   "updated": 1429170326262,
   "status": {
@@ -55,6 +57,7 @@ https://blot.re/v0/api/stream
     "created": 1429170326262,
     "poster": "552f24f33004785713de674e"
   },
+  "tags": ["toaster", "imacomputer"],
   "owner": "552f24f33004785713de674e"
 }
 ```
@@ -79,8 +82,8 @@ https://blot.re/v0/api/stream/552f25793004785713de6750
 ```
 {
   "id": "552f25793004785713de6750",
-  "name": "child1",
-  "uri": "user/child1",
+  "name": "ToasterPrime",
+  "uri": "toastmastergeneral/toasterprime",
   "created": 1429153145591,
   "updated": 1429160419760,
   "status": {
@@ -88,6 +91,7 @@ https://blot.re/v0/api/stream/552f25793004785713de6750
     "created": 1429160419760,
     "poster": "552f24f33004785713de674e"
   },
+  "tags": ["toaster", "imacomputer"],
   "owner": "552f24f33004785713de674e"
 }
 ```
@@ -151,7 +155,7 @@ Requesting user must have ownership of the stream.
 ```
 POST https://blot.re/v0/api/stream/552f25793004785713de6750/status
 {
-  "color": "#0x0000ff"
+  "color": "#0000ff"
 }
 ```
 
@@ -188,27 +192,29 @@ https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
 ```
 [{
     "id": "553dc3c630043b38ce3f7056",
-    "name": “Commute",
-    "uri": "matt/commute“,
+    "name": "Toast House",
+    "uri": "toastmastergeneral/toast+house“,
     "created": 1430111174510,
     "updated": 1430111174510,
     "status": {
-        "color": "#aaaaaa",
+        "color": "#dda520",
         "created": 1430111174510,
         "poster": "553d7e6b30043b38ce3f704e"
     },
+    "tags": ["goldenbrown", "thesocial"],
     "owner": "553d7e6b30043b38ce3f704e"
 }, {
     "id": "553dc3c130043b38ce3f7054",
-    "name": "ElToaster",
-    "uri": "matt/eltoaster",
+    "name": "Strategic Butter Reserve",
+    "uri": "toastmastergeneral/strategic+butter+reserve",
     "created": 1430111169478,
     "updated": 1430111169478,
     "status": {
-        "color": "#aaaaaa",
+        "color": "#111111",
         "created": 1430111169478,
         "poster": "553d7e6b30043b38ce3f704e"
     },
+    "tags": ["toastworldproblems"],
     "owner": "553d7e6b30043b38ce3f704e"
 }]
 ```
@@ -230,17 +236,18 @@ http://localhost:9000/v0/api/stream/553d7e6f30043b38ce3f7050/children/553dc3c130
 
 ```
 {
-    "id": "553dc3c130043b38ce3f7054",
-    "name": "ElToaster",
-    "uri": "matt/eltoaster",
+  "id": "553dc3c130043b38ce3f7054",
+  "name": "Strategic Butter Reserve",
+  "uri": "toastmastergeneral/strategic+butter+reserve",
+  "created": 1430111169478,
+  "updated": 1430111169478,
+  "status": {
+    "color": "#111111",
     "created": 1430111169478,
-    "updated": 1430111169478,
-    "status": {
-        "color": "#aaaaaa",
-        "created": 1430111169478,
-        "poster": "553d7e6b30043b38ce3f704e"
-    },
-    "owner": "553d7e6b30043b38ce3f704e"
+    "poster": "553d7e6b30043b38ce3f704e"
+  },
+  "tags": ["toastworldproblems"],
+  "owner": "553d7e6b30043b38ce3f704e"
 }
 ```
 
