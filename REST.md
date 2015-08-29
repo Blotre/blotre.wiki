@@ -41,7 +41,7 @@ https://blot.re/v0/api/stream
   "status": {
      "color": "#0000ff"
   },
-  "tags": ["toaster", "imacomputer"]
+  "tags": ["toaster", "energoncubebreakfast"]
 }
 ```
 
@@ -57,7 +57,7 @@ https://blot.re/v0/api/stream
     "created": 1429170326262,
     "poster": "552f24f33004785713de674e"
   },
-  "tags": ["toaster", "imacomputer"],
+  "tags": ["toaster", "energoncubebreakfast"],
   "owner": "552f24f33004785713de674e"
 }
 ```
