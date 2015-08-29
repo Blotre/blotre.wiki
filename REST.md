@@ -53,7 +53,7 @@ https://blot.re/v0/api/stream
   "created": 1429170326262,
   "updated": 1429170326262,
   "status": {
-    "color": "#0x0000ff",
+    "color": "#0000ff",
     "created": 1429170326262,
     "poster": "552f24f33004785713de674e"
   },
