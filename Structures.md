@@ -29,3 +29,30 @@ Streams are the top level structures on Blot're. Each stream has a status (color
   * `status.poster` - Id of the user who set the status.
 * `tags` - Array of zero or more tags that are set on the stream. See [Tags](tags) for more details. 
 * `owner` - Id of the user who owns the stream.
+
+
+## Children
+Each stream can have zero or more child streams. There are two types of child streams in Blot're: hierarchical children and added children.
+
+Hierarchical children are streams that are direct descendants of the stream. These are what you created using the `+` button on a https://blot.re stream page. The uri of a hierarchical child is always: `PARENT_URI + '/' + CHILD_NAME`. You cannot remove hierarchical children from a parent, but the child will be removed if it is deleted. 
+
+
+Added children are other streams that the user has linked to a parent. These are what you created using the start button on a https://blot.re stream page. The linked child may not share any uri with its parent and may be owned by another user. Added children can be freely added and removed from a parent stream. 
+
+## Tags
+Tags provide detail about a stream's purpose. They will always be converted to lower case and have the same restrictions as stream names.
+
+You can also use tags to publish a stream into a shared collection that any user can add or remove children from. These tag streams can be subscribed to just like normal streams.
+
+```
+{
+  "id": "552f68963004ce448e1e19a5",
+  "name": "Vidre",
+  ...
+  "tags": ["viddy", "well"]
+}
+```
+
+When the tag `"viddy"` is first added to a stream, the stream is added as a child of the `#viddy` top level stream. Any status updates to `Vidre` will broadcast status change notifications over `#viddy`. If the tag is removed, the stream is removed as a child of `#viddy`.
+
+You can then use the [REST API](rest) to query the status of tag streams much like you would a normal stream. Additionally, you can subscribe to collection events on a tag stream using a web socket to be notified of `StatusUpdated`, `ChildAdded`, and `ChildRemoved` events. When a tag is added or removed from a stream, `ParentAdded` and `ParentRemoved` events will also be broadcast for the stream.
