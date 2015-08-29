@@ -39,7 +39,7 @@ https://blot.re/v0/api/stream
   "name": "toasterprime",
   "uri": "toastmastergeneral/toasterprime",
   "status": {
-     "color": "0x0000ff"
+     "color": "#0000ff"
   },
   "tags": ["toaster", "imacomputer"]
 }
