@@ -309,68 +309,110 @@ RESPONSE {
 **Errors**
 Stream does not exist.
 
+----
 
 #### GET `api/stream/ID/tags`
 Gets the tags of a stream.
 
 **Example**
 ```
-https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags
-```
-
-```
-[
-  {"tag": "sotoast"},
-  {"tag": "goldenbrown"},
-  {"tag": "challahorgy"}
-]
-```
-
-**Errors**
-
-* 404 - The stream does not exist.
-
-----
-
-#### POST `api/stream/ID/tags`
-Sets the tags of a stream, overwriting the existing tags. Requires [authorization][]. Returns the set of normalized tags values.
-
-**Example**
-```
-https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags
-[
-  {"tag": "RYE"},
-  {"tag": "Pumpernickel"},
-  {"tag": "Challahorgy"}
-]
-```
-
-```
-[
-  {"tag": "rye"},
-  {"tag": "pumpernickel"},
-  {"tag": "challahorgy"}
-]
-```
-
-**Errors**
-* 404 - The stream does not exist.
-* 401 - User does not have permission to edit stream.
-* 400 - Too many tags.
-* 400 - Invalid tag data.
-
-----
-
-#### PUT `api/stream/ID/tags/TAG`
-Add a specific tag to a stream. Requires [authorization][]. Returns 200 if the tag already existed or 201 if the tag was successfully added.  
-
-**Example**
-```
-PUT https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags/GoldenBrown
+SEND {
+  "type": "GetTags",
+  "of": "toastmastergeneral/bread+stockpile"
+}
 ```
 
 ```
 RESPONSE {
+  "type": "StreamTags",
+  "url": "toastmastergeneral/bread+stockpile",
+  "tags": [
+    {"tag": "sotoast"},
+    {"tag": "goldenbrown"},
+    {"tag": "challahorgy"}]
+}
+```
+
+**Errors**
+* The stream does not exist.
+
+----
+
+#### SetTags
+Sets the tags of a stream, overwriting the existing tags. Requires [authorization][]. Returns the set of normalized tags values.
+
+**Example**
+```
+SEND {
+  "type": "SetTags",
+  "of": "toastmastergeneral/bread+stockpile",
+  "tags": [
+    {"tag": "RYE"},
+    {"tag": "Pumpernickel"},
+    {"tag": "Challahorgy"}]
+```
+
+```
+RESPONSE {
+  "type": "StreamTags",
+  "url": "toastmastergeneral/bread+stockpile",
+  "tags": [
+    {"tag": "rye"},
+    {"tag": "pumpernickel"},
+    {"tag": "challahorgy"}]
+]
+```
+
+**Errors**
+* The stream does not exist.
+* User does not have permission to edit stream.
+* Too many tags.
+* Invalid tag data.
+
+----
+
+#### GetTag
+Lookup a specific tag on a stream.
+
+**Example**
+```
+SEND {
+  "type": "SetTag",
+  "of": "toastmastergeneral/bread+stockpile",
+  "tag": "RYE"
+}
+```
+
+```
+RESPONSE {
+  "type": "StreamTag",
+  "url": "toastmastergeneral/bread+stockpile",
+  "tag": "rye"
+}
+```
+
+**Errors**
+* Stream does not exist.
+* Tag does not exist
+
+----
+
+#### SetTag
+Add a specific tag to a stream. Requires [authorization][]. Noop if the tag already exists
+
+**Example**
+```
+SEND {
+  "type": "SetTag",
+  "of": "toastmastergeneral/bread+stockpile",
+  "tag": "GoldenBrown"
+}
+```
+
+```
+RESPONSE {
+  "type": "StreamTag",
+  "url": "toastmastergeneral/bread+stockpile",
   "tag": "goldenbrown"
 }
 ```
@@ -396,7 +438,9 @@ SEND {
 ```
 
 ``` 
-RECEIVE {
+RESPONSE {
+  "type": "StreamTag",
+  "url": "toastmastergeneral/bread+stockpile",
   "tag": "rye"
 }
 ```
