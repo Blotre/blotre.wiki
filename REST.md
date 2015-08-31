@@ -72,8 +72,8 @@ https://blot.re/v0/api/stream?query=toast
   "owner": "552f24f33004785713de674e"
 }, {
   "id": "5550fcc9300496217de54ebf",
-  "name": "Deceptiwaffle",
-  "uri": "sirbakealot/deceptiwaffle",
+  "name": "Deceptitoast",
+  "uri": "sirbakealot/deceptitoast",
   "created": 1429170326262,
   "updated": 1429170326262,
   "status": {
