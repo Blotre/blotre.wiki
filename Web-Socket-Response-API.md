@@ -308,7 +308,7 @@ RESPONSE {
 
 ----
 
-#### `GetChildern`
+#### `GetChildren`
 ```
 {
   "type": "GetChildren",
