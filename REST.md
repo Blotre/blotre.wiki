@@ -361,6 +361,8 @@ This only removes the parent child relationship, it does not delete the child st
 * 404 - Child does not exist.
 * 422 - Cannot remove hierarchical child. For example, the stream `sub1` at `user/sub1` cannot be removed as a child of `user`.
 
+-----
+
 #### GET `api/stream/ID/tags`
 Gets the tags of a stream.
 
@@ -412,6 +414,24 @@ https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags
 
 ----
 
+#### GET `api/stream/ID/tags/TAG`
+Lookup a specific tag on a stream. 
+
+**Example**
+```
+GET https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags/GoldenBrown
+```
+
+```
+{"tag": "goldenbrown"}
+```
+
+**Errors**
+* 404 - The stream does not exist.
+* 404 - The tag does not exist.
+
+----
+
 #### PUT `api/stream/ID/tags/TAG`
 Add a specific tag to a stream. Requires [authorization][]. Returns 200 if the tag already existed or 201 if the tag was successfully added.  
 
@@ -421,9 +441,7 @@ PUT https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags/GoldenBrown
 ```
 
 ```
-[
-  {"tag": "goldenbrown"}
-]
+{"tag": "goldenbrown"}
 ```
 
 **Errors**
@@ -443,9 +461,7 @@ DELETE https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags/RYE
 ```
 
 ```
-[
-  {"tag": "rye"}
-]
+{"tag": "rye"}
 ```
 
 **Errors**
