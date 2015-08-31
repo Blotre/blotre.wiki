@@ -3,20 +3,22 @@ The web socket send/receive API is roughly the equivalent of the [REST API](rest
 For realtime event notifications, see the [web socket based subscription API](subscriptions). The subscription and the response APIs can operate over the same socket.
 
 **Stream Operations**
-* [Get stream](#getstream)
-* [Create stream](#createstream)
-* [Delete stream](#deletestream)
+* Basic Operations
+  * [Get Atream](#getstream)
+  * [Get Streams](#getstreams)
+  * [Create Stream](#createstream)
+  * [Delete Stream](#deletestream)
 * Status
-  * [Get status](#getstatus)
-  * [Set status](#setstatus)
+  * [Get Status](#getstatus)
+  * [Set Status](#setstatus)
 * Children
-  * [Get children](#getchildren)
+  * [Get Children](#getchildren)
 * Tags
-  * [GetTags](#gettags)
-  * [SetTags](#settags)
-  * [GetTag](#gettag)
-  * [SetTag](#settag)
-  * [DeleteTag](#deleteTag)
+  * [Get Tags](#gettags)
+  * [Set Tags](#settags)
+  * [Get Tag](#gettag)
+  * [Set Tag](#settag)
+  * [Delete Tag](#deleteTag)
 
 # Basics
 
