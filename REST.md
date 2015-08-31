@@ -37,7 +37,7 @@ https://blot.re/v0/api/stream/552f25793004785713de6750
     "created": 1429170326262,
     "poster": "552f24f33004785713de674e"
   },
-  "tags": ["toaster", "energoncubebreakfast"],
+  "tags": [{"tag": "toaster", {"tag": "energoncubebreakfast"}],
   "owner": "552f24f33004785713de674e"
 }
 ```
@@ -71,7 +71,7 @@ https://blot.re/v0/api/stream?query=toast
     "created": 1429170326262,
     "poster": "552f24f33004785713de674e"
   },
-  "tags": ["toaster", "energoncubebreakfast"],
+  "tags": [{"tag": "toaster"}, {"tag": "energoncubebreakfast"}],
   "owner": "552f24f33004785713de674e"
 }, {
   "id": "5550fcc9300496217de54ebf",
@@ -84,7 +84,7 @@ https://blot.re/v0/api/stream?query=toast
     "created": 1429170326262,
     "poster": "5550f2a63004a531be8820c5"
   },
-  "tags": ["thetoastisalie", "energoncubebreakfast"],
+  "tags": [{"tag": "thetoastisalie"}, {"tag": "energoncubebreakfast"}],
   "owner": "5550f2a63004a531be8820c5"
 }]
 ```
@@ -116,7 +116,7 @@ https://blot.re/v0/api/stream
   "status": {
      "color": "#0000ff"
   },
-  "tags": ["toaster", "energoncubebreakfast"]
+  "tags": [{"tag": "toaster"}, {"tag": "energoncubebreakfast"}]
 }
 ```
 
@@ -132,7 +132,7 @@ https://blot.re/v0/api/stream
     "created": 1429170326262,
     "poster": "552f24f33004785713de674e"
   },
-  "tags": ["toaster", "energoncubebreakfast"],
+  "tags": [{"tag": "toaster"}, {"tag": "energoncubebreakfast"}]
   "owner": "552f24f33004785713de674e"
 }
 ```
@@ -245,7 +245,7 @@ https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
         "created": 1430111174510,
         "poster": "553d7e6b30043b38ce3f704e"
     },
-    "tags": ["sotoast", "xanadu", "goldenbrown", "challahorgy"],
+    "tags": [{"tag": "sotoast"}, {"tag": "goldenbrown"}, {"tag": "challahorgy"}],
     "owner": "553d7e6b30043b38ce3f704e"
 }, {
     "id": "553dc3c130043b38ce3f7054",
@@ -258,7 +258,7 @@ https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
         "created": 1430111169478,
         "poster": "553d7e6b30043b38ce3f704e"
     },
-    "tags": ["toastworldproblems"],
+    "tags": [{"tag": "toastworldproblems"}],
     "owner": "553d7e6b30043b38ce3f704e"
 }]
 ```
@@ -290,7 +290,7 @@ http://localhost:9000/v0/api/stream/553d7e6f30043b38ce3f7050/children/553dc3c130
     "created": 1430111169478,
     "poster": "553d7e6b30043b38ce3f704e"
   },
-  "tags": ["toastworldproblems"],
+  "tags": [{"tag": "toastworldproblems"}],
   "owner": "553d7e6b30043b38ce3f704e"
 }
 ```
