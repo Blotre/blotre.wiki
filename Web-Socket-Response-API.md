@@ -363,7 +363,7 @@ RESPONSE {
 ```
 
 **Errors**
-Stream does not exist.
+* Stream does not exist.
 
 ----
 
