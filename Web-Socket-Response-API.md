@@ -9,6 +9,7 @@ For realtime event notifications, see the [web socket based subscription API](su
 * [Get status](#getstatus)
 * [Set status](#setstatus)
 * [Get children](#getchildren)
+* Tags
 
 # Basics
 
@@ -64,7 +65,7 @@ SEND {
 ```
 
 ```
-RECEIVE {
+RESPONSE {
   "type": "Stream",
   "correlation": 0,
   "id": "5543189230048561ad7aeb1a",
@@ -104,7 +105,7 @@ SEND {
 ```
 
 ```
-RECEIVE {
+RESPONSE {
   "type": "Stream",
   "correlation": 0,
   "id": "553d7e6f30043b38ce3f7050",
@@ -145,7 +146,7 @@ SEND {
 ```
 
 ```
-RECEIVE {
+RESPONSE {
   "type": "Stream",
   "correlation": 0,
   "id": "553d7e6f30043b38ce3f7050",
@@ -185,8 +186,10 @@ SEND {
   "type": "GetStatus",
   "of": "user1/stream"
 }
+```
 
-RECIEVE {
+```
+RESPONSE {
   "type": "StreamStatus",
   "uri": "user1/stream",
   "status": {
@@ -227,7 +230,7 @@ SEND {
 ```
 
 ```
-RECIEVE {
+RESPONSE {
   "type": "StreamStatus",
   "uri": "user1/stream",
   "status": {
@@ -268,7 +271,7 @@ SEND {
 ```
 
 ```
-RECEIVE {
+RESPONSE {
   "type": "StreamChildren",
   "url": "user/sub1",
   "children": [
@@ -305,5 +308,104 @@ RECEIVE {
 
 **Errors**
 Stream does not exist.
+
+
+#### GET `api/stream/ID/tags`
+Gets the tags of a stream.
+
+**Example**
+```
+https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags
+```
+
+```
+[
+  {"tag": "sotoast"},
+  {"tag": "goldenbrown"},
+  {"tag": "challahorgy"}
+]
+```
+
+**Errors**
+
+* 404 - The stream does not exist.
+
+----
+
+#### POST `api/stream/ID/tags`
+Sets the tags of a stream, overwriting the existing tags. Requires [authorization][]. Returns the set of normalized tags values.
+
+**Example**
+```
+https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags
+[
+  {"tag": "RYE"},
+  {"tag": "Pumpernickel"},
+  {"tag": "Challahorgy"}
+]
+```
+
+```
+[
+  {"tag": "rye"},
+  {"tag": "pumpernickel"},
+  {"tag": "challahorgy"}
+]
+```
+
+**Errors**
+* 404 - The stream does not exist.
+* 401 - User does not have permission to edit stream.
+* 400 - Too many tags.
+* 400 - Invalid tag data.
+
+----
+
+#### PUT `api/stream/ID/tags/TAG`
+Add a specific tag to a stream. Requires [authorization][]. Returns 200 if the tag already existed or 201 if the tag was successfully added.  
+
+**Example**
+```
+PUT https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags/GoldenBrown
+```
+
+```
+RESPONSE {
+  "tag": "goldenbrown"
+}
+```
+
+**Errors**
+* The stream does not exist.
+* User does not have permission to edit stream.
+* Too many tags.
+* Invalid tag name.
+
+----
+
+#### DeleteTag
+Remove a tag from a stream. Requires [authorization][]. Returns the deleted tag.
+
+**Example**
+```
+SEND {
+  "type": "DeleteTag",
+  "of": "toastmastergeneral/bread+stockpile",
+  "tag": "rye"
+}
+```
+
+``` 
+RECEIVE {
+  "tag": "rye"
+}
+```
+
+**Errors**
+* User does not have permission to edit stream.
+* The stream does not exist.
+* The tag does not exist.
+
+
 
 [authorization]: authorization
