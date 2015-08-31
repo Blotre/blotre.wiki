@@ -322,43 +322,40 @@ Gets a list of children of the stream. An optional query may be provided to filt
 ```
 SEND {
   "type": "GetChildren",
-  "of": "user/sub1"
+  "of": "toastmastergeneral"
 }
 ```
 
 ```
 RESPONSE {
   "type": "StreamChildren",
-  "url": "user/sub1",
-  "children": [
-    {
-      "id": "5543189230048561ad7aeb1a",
-      "name": "child",
-      "uri": "user/sub1/child1",
-      "created": 1430460562460,
-      "updated": 1430460886628,
-      "status": {
-        "color": "#12174d",
-        "created": 1430460886628,
-        "poster": "553d7e6b30043b38ce3f704e"
-      },
-      "owner": "553d7e6b30043b38ce3f704e"
+  "url": "toastmastergeneral",
+  "children": [{
+    "id": "553dc3c630043b38ce3f7056",
+    "name": "Toasthalla",
+    "uri": "toastmastergeneral/toasthalla“,
+    "created": 1430111174510,
+    "updated": 1430111174510,
+    "status": {
+      "color": "#dda520",
+      "created": 1430111174510,
+      "poster": "553d7e6b30043b38ce3f704e"
     },
-    {
-      "id": "554317323004e7c8493d5267",
-      "name": "child2",
-      "uri": ""user/sub1/child2",
-      "created": 1430460210804,
-      "updated": 1430460210804,
-      "status": {
-        "color": "#aaaaaa",
-        "created": 1430460210804,
-        "poster": "553d7e6b30043b38ce3f704e"
-      },
-      "owner": "553d7e6b30043b38ce3f704e"
-    }
-  ],
-  "correlation": 0
+    "tags": [{"tag": "sotoast"}, {"tag": "goldenbrown"}, {"tag": "challahorgy"}],
+    "owner": "553d7e6b30043b38ce3f704e"
+  }, {
+    "id": "553dc3c130043b38ce3f7054",
+    "name": "Strategic Butter Reserve",
+    "uri": "toastmastergeneral/strategic+butter+reserve",
+    "created": 1430111169478,
+    "updated": 1430111169478,
+    "status": {
+      "color": "#111111",
+      "created": 1430111169478,
+      "poster": "553d7e6b30043b38ce3f704e"
+    },
+    "tags": [{"tag": "toastworldproblems"}],
+    "owner": "553d7e6b30043b38ce3f704e"}]
 }
 ```
 
@@ -366,6 +363,99 @@ RESPONSE {
 Stream does not exist.
 
 ----
+
+#### GetChild
+Look up a child by id. Can be used to check the existence of a child.
+
+**Example**
+```
+SEND {
+  "type": "CreateChild",
+  "of": "toastmastergeneral",
+  "child":  "jonny/cakes"
+}
+```
+
+```
+RESPONSE {
+  "type": "StreamChild",
+  "uri": "toastmastergeneral",
+  "child": {
+    "id": "552f25793004785713de6750",
+    "name": "Cakes",
+    "uri": "jonny/cakes",
+    "created": 1429153145591,
+    "updated": 1429160419760,
+    "status": {
+      "color": "#0000ff",
+      "created": 1429160419760,
+      "poster": "552f24f33004785713de674e"
+    },
+    "owner": "552f24f33004785713de674e"
+  }
+}
+
+**Errors**
+* Stream does not exist.
+* Child does not exist.
+
+----
+
+#### PUT `api/stream/ID/children/CHILD_ID`
+Register a new child. [Requires authorization.][authorization]
+
+This does not create a child stream, only registers an existing child with a parent stream. Streams are automatically registered as children with their hierarchical parent when created. 
+
+**Example**
+```
+SEND {
+  "type": "CreateChild",
+  "of": "toastmastergeneral",
+  "child":  "jonny/cakes"
+}
+```
+
+```
+RESPONSE {
+  "type": "StreamChild",
+  "uri": "toastmastergeneral",
+  "child": {
+    "id": "552f25793004785713de6750",
+    "name": "Cakes",
+    "uri": "jonny/cakes",
+    "created": 1429153145591,
+    "updated": 1429160419760,
+    "status": {
+      "color": "#0000ff",
+      "created": 1429160419760,
+      "poster": "552f24f33004785713de674e"
+    },
+    "owner": "552f24f33004785713de674e"
+  }
+}
+```
+
+**Errors**
+* User does not have permission to edit parent stream.
+* Stream does not exist.
+* Requested child stream does not exist.
+* Parent cannot be its own child.
+* The parent has too many children.
+
+----
+
+#### DeleteChild
+Delete child. Requires [authorization][].
+
+This only removes the parent child relationship, it does not delete the child stream. Returns the deleted child.
+
+**Errors**
+* User does not have permission to edit parent stream.
+* Parent does not exist.
+* Child does not exist.
+* Cannot remove hierarchical child. For example, the stream `sub1` at `user/sub1` cannot be removed as a child of `user`.
+
+-----
 
 #### GetTags
 Gets the tags of a stream.
