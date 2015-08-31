@@ -351,7 +351,98 @@ This only removes the parent child relationship, it does not delete the child st
 * 404 - Child does not exist.
 * 422 - Cannot remove hierarchical child. For example, the stream `sub1` at `user/sub1` cannot be removed as a child of `user`.
 
-# User
+#### GET `api/stream/ID/tags`
+Gets the tags of a stream.
+
+**Example**
+```
+https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags
+```
+
+```
+[
+  {"tag": "sotoast"},
+  {"tag": "goldenbrown"},
+  {"tag": "challahorgy"}
+]
+```
+
+**Errors**
+
+* 404 - The stream does not exist.
+
+----
+
+#### POST `api/stream/ID/tags`
+Sets the tags of a stream, overwriting the existing tags. Requires [authorization][]. Returns the set of normalized tags values.
+
+**Example**
+```
+https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags
+[
+  {"tag": "RYE"},
+  {"tag": "Pumpernickel"},
+  {"tag": "Challahorgy"}
+]
+```
+
+```
+[
+  {"tag": "rye"},
+  {"tag": "pumpernickel"},
+  {"tag": "challahorgy"}
+]
+```
+
+**Errors**
+* 404 - The stream does not exist.
+* 401 - User does not have permission to edit stream.
+* 400 - Too many tags.
+* 400 - Invalid tag data.
+
+----
+
+#### PUT `api/stream/ID/tags/TAG`
+Add a specific tag to a stream. Requires [authorization][]. Returns 200 if the tag already existed or 201 if the tag was successfully added.  
+
+**Example**
+```
+PUT https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags/GoldenBrown
+```
+
+```
+[
+  {"tag": "goldenbrown"}
+]
+```
+
+**Errors**
+* 404 - The stream does not exist.
+* 401 - User does not have permission to edit stream.
+* 400 - Too many tags.
+* 400 - Invalid tag name.
+
+----
+
+#### DELETE `api/stream/ID/tags/TAG`
+Remove a tag from a stream. Requires [authorization][]. Returns the deleted tag.
+
+**Example**
+```
+DELETE https://blot.re/v0/api/stream/553dc3c630043b38ce3f7056/tags/RYE
+```
+
+```
+[
+  {"tag": "rye"}
+]
+```
+
+**Errors**
+* 401 - User does not have permission to edit stream.
+* 404 - The stream does not exist.
+* 404 - The tag does not exist.
+
 
 
 [authorization]: authorization
