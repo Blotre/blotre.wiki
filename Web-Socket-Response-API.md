@@ -336,7 +336,7 @@ RESPONSE {
   "children": [{
     "id": "553dc3c630043b38ce3f7056",
     "name": "Toasthalla",
-    "uri": "toastmastergeneral/toasthalla“,
+    "uri": "toastmastergeneral/toasthalla",
     "created": 1430111174510,
     "updated": 1430111174510,
     "status": {
@@ -375,7 +375,7 @@ Look up a child by id. Can be used to check the existence of a child.
 SEND {
   "type": "CreateChild",
   "of": "toastmastergeneral",
-  "child":  "jonny/cakes"
+  "child":  "toastmastergeneral/toasthalla"
 }
 ```
 
@@ -383,18 +383,19 @@ SEND {
 RESPONSE {
   "type": "StreamChild",
   "uri": "toastmastergeneral",
-  "child": {
-    "id": "552f25793004785713de6750",
-    "name": "Cakes",
-    "uri": "jonny/cakes",
-    "created": 1429153145591,
-    "updated": 1429160419760,
+  "child":{
+    "id": "553dc3c630043b38ce3f7056",
+    "name": "Toasthalla",
+    "uri": "toastmastergeneral/toasthalla",
+    "created": 1430111174510,
+    "updated": 1430111174510,
     "status": {
-      "color": "#0000ff",
-      "created": 1429160419760,
-      "poster": "552f24f33004785713de674e"
+      "color": "#dda520",
+      "created": 1430111174510,
+      "poster": "553d7e6b30043b38ce3f704e"
     },
-    "owner": "552f24f33004785713de674e"
+    "tags": [{"tag": "sotoast"}, {"tag": "goldenbrown"}, {"tag": "challahorgy"}],
+    "owner": "553d7e6b30043b38ce3f704e"
   }
 }
 ```
