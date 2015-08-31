@@ -4,25 +4,25 @@ It is strongly recommended that realtime applications use the [websocket based s
 
 
 **Stream Operators**
-* [Get stream](#get-apistreamid)
-* [Get streams](#get-apistream)
-* [Create stream](#put-apistream)
-* [Delete stream](#delete-apistreamid)
-
-* [Get status](#get-apistreamidstatus)
-* [Set status](#post-apistreamidstatus)
-
-* [Get children](#get-apistreamidchildren)
-* [Get child](#get-apistreamidchildrenchild_id)
-* [Create child](#put-apistreamidchildrenchild_id)
-* [Delete child](#delete-apistreamidchildrenchild_id)
-
-
-* [Get tags](#get-apistreamidtags)
-* [Set tags](#post-apistreamidtags)
-* [Get tag](#get-apistreamidtagstag)
-* [Set tag](#put-apistreamidtagstag)
-* [Delete tag](#delete-apistreamidtagstag)
+* Basic Operations
+  * [Get stream](#get-apistreamid)
+  * [Get streams](#get-apistream)
+  * [Create stream](#put-apistream)
+  * [Delete stream](#delete-apistreamid)
+* Status
+  * [Get status](#get-apistreamidstatus)
+  * [Set status](#post-apistreamidstatus)
+* Children
+  * [Get children](#get-apistreamidchildren)
+  * [Get child](#get-apistreamidchildrenchild_id)
+  * [Create child](#put-apistreamidchildrenchild_id)
+  * [Delete child](#delete-apistreamidchildrenchild_id)
+* Tags
+  * [Get tags](#get-apistreamidtags)
+  * [Set tags](#post-apistreamidtags)
+  * [Get tag](#get-apistreamidtagstag)
+  * [Set tag](#put-apistreamidtagstag)
+  * [Delete tag](#delete-apistreamidtagstag)
 
 
 # Stream
