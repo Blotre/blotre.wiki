@@ -318,7 +318,7 @@ Stream does not exist.
 
 ----
 
-#### GET `api/stream/ID/tags`
+#### GetTags
 Gets the tags of a stream.
 
 **Example**
