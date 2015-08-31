@@ -51,7 +51,7 @@ https://blot.re/v0/api/stream/552f25793004785713de6750
 #### GET `api/stream`
 Get multiple streams. The Default behavior is to return most recently updated streams.
 
-** Params **
+**Params**
 * Optional `query` - If provided, used to search streams. Regular string search by stream names, while queries prefixed with `#` search by tag or status.
 
 **Example**
