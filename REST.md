@@ -4,8 +4,7 @@ It is strongly recommended that realtime applications use the [websocket based s
 
 
 **Stream Operators**
-
-Basic Operations
+* Basic Operations
   * [Get stream](#get-apistreamid)
   * [Get streams](#get-apistream)
   * [Create stream](#put-apistream)
