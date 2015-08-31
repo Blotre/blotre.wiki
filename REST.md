@@ -244,31 +244,31 @@ https://blot.re/v0/api/stream/553d7e6f30043b38ce3f7050/children
 
 ```
 [{
-    "id": "553dc3c630043b38ce3f7056",
-    "name": "Toasthalla",
-    "uri": "toastmastergeneral/toasthalla“,
+  "id": "553dc3c630043b38ce3f7056",
+  "name": "Toasthalla",
+  "uri": "toastmastergeneral/toasthalla“,
+  "created": 1430111174510,
+  "updated": 1430111174510,
+  "status": {
+    "color": "#dda520",
     "created": 1430111174510,
-    "updated": 1430111174510,
-    "status": {
-        "color": "#dda520",
-        "created": 1430111174510,
-        "poster": "553d7e6b30043b38ce3f704e"
-    },
-    "tags": [{"tag": "sotoast"}, {"tag": "goldenbrown"}, {"tag": "challahorgy"}],
-    "owner": "553d7e6b30043b38ce3f704e"
+    "poster": "553d7e6b30043b38ce3f704e"
+  },
+  "tags": [{"tag": "sotoast"}, {"tag": "goldenbrown"}, {"tag": "challahorgy"}],
+  "owner": "553d7e6b30043b38ce3f704e"
 }, {
-    "id": "553dc3c130043b38ce3f7054",
-    "name": "Strategic Butter Reserve",
-    "uri": "toastmastergeneral/strategic+butter+reserve",
+  "id": "553dc3c130043b38ce3f7054",
+  "name": "Strategic Butter Reserve",
+  "uri": "toastmastergeneral/strategic+butter+reserve",
+  "created": 1430111169478,
+  "updated": 1430111169478,
+  "status": {
+    "color": "#111111",
     "created": 1430111169478,
-    "updated": 1430111169478,
-    "status": {
-        "color": "#111111",
-        "created": 1430111169478,
-        "poster": "553d7e6b30043b38ce3f704e"
-    },
-    "tags": [{"tag": "toastworldproblems"}],
-    "owner": "553d7e6b30043b38ce3f704e"
+    "poster": "553d7e6b30043b38ce3f704e"
+  },
+  "tags": [{"tag": "toastworldproblems"}],
+  "owner": "553d7e6b30043b38ce3f704e"
 }]
 ```
 
