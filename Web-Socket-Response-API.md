@@ -16,7 +16,6 @@ For realtime event notifications, see the [web socket based subscription API](su
   * [Get Child](#getchild)
   * [Set Child](#setchild)
   * [Delete Child](#deletechild)
-
 * Tags
   * [Get Tags](#gettags)
   * [Set Tags](#settags)
