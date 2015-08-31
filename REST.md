@@ -4,8 +4,9 @@ It is strongly recommended that realtime applications use the [websocket based s
 
 
 **Stream Operators**
-* [Create stream](#put-apistream)
 * [Get stream](#get-apistreamid)
+* [Get streams](#get-apistream)
+* [Create stream](#put-apistream)
 * [Delete stream](#delete-apistreamid)
 * [Get status](#get-apistreamidstatus)
 * [Set status](#post-apistreamidstatus)
@@ -15,6 +16,77 @@ It is strongly recommended that realtime applications use the [websocket based s
 * [Delete child](#delete-apistreamidchildrenchild_id)
 
 # Stream
+
+#### GET `api/stream/ID`
+Get a stream.
+
+**Example**
+```
+https://blot.re/v0/api/stream/552f25793004785713de6750
+```
+
+```
+{
+  "id": "552f68963004ce448e1e19a5",
+  "name": "ToasterPrime",
+  "uri": "toastmastergeneral/toasterprime",
+  "created": 1429170326262,
+  "updated": 1429170326262,
+  "status": {
+    "color": "#0000ff",
+    "created": 1429170326262,
+    "poster": "552f24f33004785713de674e"
+  },
+  "tags": ["toaster", "energoncubebreakfast"],
+  "owner": "552f24f33004785713de674e"
+}
+```
+
+**Errors**
+
+* 404 - The stream does not exist.
+
+----
+
+#### GET `api/stream`
+Get multiple streams. The Default behavior is to return most recently updated streams. If an optional `query` parameter is provided, will search streams using that. Regular string queries search string names while queries prefixed with `#` search by tag or status.
+
+**Example**
+```
+https://blot.re/v0/api/stream?query=toast
+```
+
+```
+[{
+  "id": "552f68963004ce448e1e19a5",
+  "name": "ToasterPrime",
+  "uri": "toastmastergeneral/toasterprime",
+  "created": 1429170326262,
+  "updated": 1429170326262,
+  "status": {
+    "color": "#0000ff",
+    "created": 1429170326262,
+    "poster": "552f24f33004785713de674e"
+  },
+  "tags": ["toaster", "energoncubebreakfast"],
+  "owner": "552f24f33004785713de674e"
+}, {
+  "id": "5550fcc9300496217de54ebf",
+  "name": "Deceptiwaffle",
+  "uri": "sirbakealot/deceptiwaffle",
+  "created": 1429170326262,
+  "updated": 1429170326262,
+  "status": {
+    "color": "#000000",
+    "created": 1429170326262,
+    "poster": "5550f2a63004a531be8820c5"
+  },
+  "tags": ["thetoastisalie", "energoncubebreakfast"],
+  "owner": "5550f2a63004a531be8820c5"
+}]
+```
+
+----
 
 #### PUT `api/stream`
 ```
@@ -68,37 +140,6 @@ https://blot.re/v0/api/stream
 * 404 - Parent stream does not exist. 
 * 422 - Stream name and uri do not match. 
 * 422 - Stream name is not valid. 
-
-----
-
-#### GET `api/stream/ID`
-Get a stream.
-
-**Example**
-```
-https://blot.re/v0/api/stream/552f25793004785713de6750
-```
-
-```
-{
-  "id": "552f68963004ce448e1e19a5",
-  "name": "ToasterPrime",
-  "uri": "toastmastergeneral/toasterprime",
-  "created": 1429170326262,
-  "updated": 1429170326262,
-  "status": {
-    "color": "#0000ff",
-    "created": 1429170326262,
-    "poster": "552f24f33004785713de674e"
-  },
-  "tags": ["toaster", "energoncubebreakfast"],
-  "owner": "552f24f33004785713de674e"
-}
-```
-
-**Errors**
-
-* 404 - The stream does not exist.
 
 ----
 
