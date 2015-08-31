@@ -33,22 +33,22 @@ Because subscriptions are not ref counted, `Unsubscribe` stops all updates, even
 #### `SubscribeCollection`
 ```
 {
-    "type": "Subscribe",
-    "to": STREAM_URL 
+    "type": "SubscribeCollection",
+    "to": STREAM_URL_OR_TAG 
 }
 ```
 
-Subscribes to child collection events on a stream. This includes the `ChildAdded` and `ChildRemoved` events for the target stream, as well as all child `StatusChanged` events. The stream's own `StatusChange` events are not part of this stream.
+Subscribes to child collection events on a stream. This includes the `ChildAdded` and `ChildRemoved` events for the target stream, as well as all child `StatusChanged` events. The stream's own `StatusChange` events are not part of this subscription.
 
-Follows the same rules as `Subscribe`.
+Follows the same rules as `Subscribe`. Subscribe to a tag with `to: '#TAG_NAME'`.
 
 Each socket is limited to **8** active collection subscriptions.
 
 #### `UnsubscribeCollection`
 ```
 {
-    "type": "Subscribe",
-    "to": STREAM_URL 
+    "type": "UnsubscribeCollection",
+    "to": STREAM_URL_OR_TAG
 }
 ```
 
