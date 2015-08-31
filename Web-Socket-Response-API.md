@@ -48,6 +48,94 @@ You can disable the success acknowledgment for a message by setting the `acknowl
 
 
 # Stream Operations
+----
+
+#### `GetStream`
+```
+{
+    "type": "GetStream",
+    "uri": STREAM_URL
+}
+```
+
+Lookup a stream by uri.
+
+**Example**
+```
+SEND {
+  "type": "GetStream",
+  "uri": "user1/stream1"
+}
+```
+
+```
+RESPONSE {
+  "type": "Stream",
+  "correlation": 0,
+  "id": "553d7e6f30043b38ce3f7050",
+  "name": "stream1",
+  "uri": "user1/stream1",
+  "created": 1430093423080,
+  "updated": 1430456148918,
+  "status": {
+    "color": "#333333",
+    "created": 1430456148918,
+    "poster": "553d7e6b30043b38ce3f704e"
+  },
+  "owner": "553d7e6b30043b38ce3f704e"
+}
+```
+
+**Errors**
+* Stream does not exist.
+
+----
+
+#### GetStreams
+Get multiple streams. The default behavior is to return most recently updated streams. An optional query parameters can be used to search strings by name, status, or tag.
+
+**Example**
+```
+SEND {
+  "type": "GetStreams",
+  ?"query": "toast"
+}
+```
+
+```
+RESPONSE {
+  "type": "Streams",
+  "streams": {
+    "id": "552f68963004ce448e1e19a5",
+    "name": "ToasterPrime",
+    "uri": "toastmastergeneral/toasterprime",
+    "created": 1429170326262,
+    "updated": 1429170326262,
+    "status": {
+      "color": "#0000ff",
+      "created": 1429170326262,
+      "poster": "552f24f33004785713de674e"
+    },
+    "tags": [{"tag": "toaster"}, {"tag": "energoncubebreakfast"}],
+    "owner": "552f24f33004785713de674e"
+  }, {
+    "id": "5550fcc9300496217de54ebf",
+    "name": "Deceptitoast",
+    "uri": "sirbakealot/deceptitoast",
+    "created": 1429170326262,
+    "updated": 1429170326262,
+    "status": {
+      "color": "#000000",
+      "created": 1429170326262,
+      "poster": "5550f2a63004a531be8820c5"
+    },
+    "tags": [{"tag": "thetoastisalie"}, {"tag": "energoncubebreakfast"}],
+    "owner": "5550f2a63004a531be8820c5"
+  }]
+}
+```
+
+----
 
 #### `CreateStream`
 ```
@@ -93,48 +181,7 @@ RESPONSE {
 
 **Errors**
 
-----
-
-#### `GetStream`
-```
-{
-    "type": "GetStream",
-    "uri": STREAM_URL
-}
-```
-
-Lookup a stream by uri.
-
-**Example**
-```
-SEND {
-  "type": "GetStream",
-  "uri": "user1/stream1"
-}
-```
-
-```
-RESPONSE {
-  "type": "Stream",
-  "correlation": 0,
-  "id": "553d7e6f30043b38ce3f7050",
-  "name": "stream1",
-  "uri": "user1/stream1",
-  "created": 1430093423080,
-  "updated": 1430456148918,
-  "status": {
-    "color": "#333333",
-    "created": 1430456148918,
-    "poster": "553d7e6b30043b38ce3f704e"
-  },
-  "owner": "553d7e6b30043b38ce3f704e"
-}
-```
-
-**Errors**
-* Stream does not exist.
-
-----
+---
 
 #### `DeleteStream`
 ```
