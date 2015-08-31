@@ -397,6 +397,7 @@ RESPONSE {
     "owner": "552f24f33004785713de674e"
   }
 }
+```
 
 **Errors**
 * Stream does not exist.
@@ -404,7 +405,7 @@ RESPONSE {
 
 ----
 
-#### PUT `api/stream/ID/children/CHILD_ID`
+#### CreateChild
 Register a new child. [Requires authorization.][authorization]
 
 This does not create a child stream, only registers an existing child with a parent stream. Streams are automatically registered as children with their hierarchical parent when created. 
