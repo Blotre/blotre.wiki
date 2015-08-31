@@ -4,7 +4,7 @@ For realtime event notifications, see the [web socket based subscription API](su
 
 **Stream Operations**
 * Basic Operations
-  * [Get Atream](#getstream)
+  * [Get Stream](#getstream)
   * [Get Streams](#getstreams)
   * [Create Stream](#createstream)
   * [Delete Stream](#deletestream)
