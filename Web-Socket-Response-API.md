@@ -13,6 +13,10 @@ For realtime event notifications, see the [web socket based subscription API](su
   * [Set Status](#setstatus)
 * Children
   * [Get Children](#getchildren)
+  * [Get Child](#getchild)
+  * [Set Child](#setchild)
+  * [Delete Child](#deletechild)
+
 * Tags
   * [Get Tags](#gettags)
   * [Set Tags](#settags)
